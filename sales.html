@@ -8,43 +8,43 @@
 <title>매출현황 · 정육비서</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,sans-serif; background:#f3f4f6; color:#111827; padding:14px; }
+  body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; background:#F2F4F6; color:#191F28; padding:14px; }
   h1 { font-size:19px; margin:2px 0 12px; }
   .kpis { display:flex; gap:8px; margin-bottom:14px; }
   .kpi { flex:1; background:#fff; border-radius:12px; padding:14px 8px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .kpi b { display:block; font-size:20px; } .kpi .amt { font-size:13px; color:#166534; font-weight:700; margin-top:2px; } .kpi span { font-size:12px; color:#6b7280; }
+  .kpi b { display:block; font-size:20px; } .kpi .amt { font-size:13px; color:#166534; font-weight:700; margin-top:2px; } .kpi span { font-size:12px; color:#6B7684; }
   .card { background:#fff; border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .card h2 { font-size:15px; margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; }
-  .card h2 .r { font-weight:400; color:#6b7280; font-size:13px; }
+  .card h2 .r { font-weight:400; color:#6B7684; font-size:13px; }
   /* 월별 캘린더 */
-  .calnav { border:none; background:#f3f4f6; border-radius:8px; padding:4px 10px; font-weight:800; cursor:pointer; color:#374151; }
+  .calnav { border:none; background:#F2F4F6; border-radius:8px; padding:4px 10px; font-weight:800; cursor:pointer; color:#333D4B; }
   .calwrap { overflow-x:auto; }
   table.cal { width:100%; border-collapse:collapse; font-size:12px; min-width:520px; }
-  table.cal th, table.cal td { border:1px solid #e5e7eb; padding:4px; text-align:right; vertical-align:top; height:52px; }
-  table.cal thead th { background:#374151; color:#fff; text-align:center; height:auto; padding:6px; font-weight:700; }
+  table.cal th, table.cal td { border:1px solid #E5E8EB; padding:4px; text-align:right; vertical-align:top; height:52px; }
+  table.cal thead th { background:#333D4B; color:#fff; text-align:center; height:auto; padding:6px; font-weight:700; }
   table.cal thead th.sun { color:#fecaca; } table.cal thead th.sat { color:#bfdbfe; }
   table.cal td.empty { background:#fafafa; }
   table.cal td.daycell { cursor:pointer; }
   table.cal td.daycell:hover { background:#eff6ff; }
   table.cal td.today { background:#fef9c3; }
-  table.cal td .dn { text-align:left; color:#6b7280; font-weight:700; }
-  table.cal td.sun .dn { color:#dc2626; }
+  table.cal td .dn { text-align:left; color:#6B7684; font-weight:700; }
+  table.cal td.sun .dn { color:#F04452; }
   table.cal td .da { color:#166534; font-weight:800; font-size:12px; margin-top:6px; }
-  table.cal .sumcol { background:#f8fafc; font-weight:800; text-align:right; color:#111827; }
-  table.cal tfoot td { background:#111827; color:#fff; font-weight:800; }
+  table.cal .sumcol { background:#F9FAFB; font-weight:800; text-align:right; color:#191F28; }
+  table.cal tfoot td { background:#191F28; color:#fff; font-weight:800; }
   table.cal tfoot .mtot-l { text-align:center; }
   .m-chan { display:none; }
   /* 휴대폰: 매출 내역을 표 대신 카드로 (바코드·단가·POS번호는 숨김) */
   @media (max-width:640px){
     html body table.lst, table.lst tbody { display:block; width:100%; }
     html body table.lst thead { display:none; }
-    html body table.lst tr { display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:12px 4px; border-bottom:1px solid #eef2f7; }
+    html body table.lst tr { display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:12px 4px; border-bottom:1px solid #F2F4F6; }
     html body table.lst tr.is-cancelled { opacity:.55; }
     html body table.lst td { display:block; border:0 !important; padding:0 !important; min-height:0 !important; height:auto !important; text-align:left !important; white-space:normal; }
     html body table.lst td.m-hide { display:none; }
-    html body table.lst td[data-l='판매일시'] { grid-column:1; color:#6b7280; font-size:13px; }
+    html body table.lst td[data-l='판매일시'] { grid-column:1; color:#6B7684; font-size:13px; }
     html body table.lst td.name { grid-column:1; font-size:16px; font-weight:800; }
-    html body table.lst td[data-l='수량'] { grid-column:1; color:#6b7280; font-size:13px; }
+    html body table.lst td[data-l='수량'] { grid-column:1; color:#6B7684; font-size:13px; }
     html body table.lst td.m-amt { grid-column:2; grid-row:1 / span 2; align-self:center; text-align:right !important; font-size:18px; font-weight:800; }
     html body table.lst td[data-l=''] { grid-column:2; text-align:right !important; }
     html body table.lst td[colspan] { grid-column:1 / -1; text-align:center !important; }
@@ -52,27 +52,28 @@
   }
   /* 매출 내역 */
   table.lst { width:100%; border-collapse:collapse; font-size:14px; }
-  table.lst th, table.lst td { border-bottom:1px solid #eef2f7; padding:9px 6px; text-align:left; white-space:nowrap; }
-  table.lst th { background:#f8fafc; color:#374151; } table.lst td.num,table.lst th.num { text-align:right; }
+  table.lst th, table.lst td { border-bottom:1px solid #F2F4F6; padding:9px 6px; text-align:left; white-space:nowrap; }
+  table.lst th { background:#F9FAFB; color:#333D4B; } table.lst td.num,table.lst th.num { text-align:right; }
   table.lst td.name { white-space:normal; font-weight:600; }
-  .muted { color:#6b7280; padding:12px; text-align:center; }
-  .link { color:#2563eb; cursor:pointer; font-weight:700; font-size:13px; }
+  .muted { color:#6B7684; padding:12px; text-align:center; }
+  .link { color:#3182F6; cursor:pointer; font-weight:700; font-size:13px; }
   /* 판매입력 모달 */
   .modal { position:fixed; inset:0; z-index:100000; background:rgba(0,0,0,.5); display:none; align-items:flex-start; justify-content:center; padding:16px; overflow:auto; }
   .modal.open { display:flex; }
   .mbox { background:#fff; border-radius:16px; padding:18px; width:100%; max-width:460px; margin-top:40px; }
   .mhead { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-  .mhead b { font-size:17px; } .mhead button { border:none; background:#e5e7eb; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; }
+  .mhead b { font-size:17px; } .mhead button { border:none; background:#E5E8EB; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer; }
   .frm { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .frm .full { grid-column:1 / -1; }
-  label { font-size:12px; color:#6b7280; display:block; }
-  input, select { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:8px; font-size:15px; margin-top:4px; }
-  button.primary { display:block; width:100%; margin-top:12px; padding:14px; font-size:16px; font-weight:800; border:none; border-radius:12px; background:#16a34a; color:#fff; cursor:pointer; }
+  label { font-size:12px; color:#6B7684; display:block; }
+  input, select { width:100%; padding:10px; border:1px solid #D1D6DB; border-radius:8px; font-size:15px; margin-top:4px; }
+  button.primary { display:block; width:100%; margin-top:12px; padding:14px; font-size:16px; font-weight:800; border:none; border-radius:12px; background:var(--pk,#E5536B); color:#fff; cursor:pointer; }
   .msg { font-size:13px; margin-top:8px; }
-  .cancel-btn { min-height:34px; padding:5px 10px; border:1px solid #dc2626; border-radius:8px; background:#fff; color:#b91c1c; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
-  .cancel-btn:disabled { border-color:#d1d5db; color:#9ca3af; cursor:not-allowed; }
-  .cancelled { display:inline-flex; padding:3px 9px; border-radius:999px; background:#f3f4f6; color:#6b7280; font-size:12px; font-weight:800; }
+  .cancel-btn { min-height:34px; padding:5px 10px; border:1px solid #F04452; border-radius:8px; background:#fff; color:#F04452; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .cancel-btn:disabled { border-color:#D1D6DB; color:#8B95A1; cursor:not-allowed; }
+  .cancelled { display:inline-flex; padding:3px 9px; border-radius:999px; background:#F2F4F6; color:#6B7684; font-size:12px; font-weight:800; }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <h1>매출현황</h1>
@@ -84,12 +85,12 @@
   </div>
 
   <div class="card">
-    <h2>📅 월별 매출 <span class="r" style="display:flex;gap:6px;align-items:center"><button class="calnav" id="cal-prev" aria-label="이전 달">◀</button><b id="cal-ym" style="min-width:78px;text-align:center;color:#111827;font-size:14px"></b><button class="calnav" id="cal-next" aria-label="다음 달">▶</button></span></h2>
+    <h2>월별 매출 <span class="r" style="display:flex;gap:6px;align-items:center"><button class="calnav" id="cal-prev" aria-label="이전 달">◀</button><b id="cal-ym" style="min-width:78px;text-align:center;color:#191F28;font-size:14px"></b><button class="calnav" id="cal-next" aria-label="다음 달">▶</button></span></h2>
     <div class="calwrap"><div id="cal" class="muted">불러오는 중…</div></div>
   </div>
 
   <div class="card" id="listCard">
-    <h2>🧾 매출 내역 <span class="r" id="list-scope">(최신순)</span></h2>
+    <h2>매출 내역 <span class="r" id="list-scope">(최신순)</span></h2>
     <div id="list-reset" style="margin-bottom:6px;display:none"><span class="link" id="reset-btn">← 전체 보기</span></div>
     <div style="overflow-x:auto"><table class="lst">
       <thead><tr><th>판매일시</th><th>매장</th><th class="name">상품</th><th>바코드</th><th class="num">수량</th><th class="num">판매단가</th><th class="num">판매금액</th><th>POS 거래번호</th><th>상태/관리</th></tr></thead>
@@ -100,17 +101,17 @@
   <!-- 판매 입력 모달 (헤더 '판매입력' 아이콘으로 열림) -->
   <div class="modal" id="inputModal">
     <div class="mbox">
-      <div class="mhead"><b>➕ 판매 입력</b><button id="mclose">닫기</button></div>
+      <div class="mhead"><b>판매 입력</b><button id="mclose">닫기</button></div>
       <div class="frm">
         <div class="full"><label>품목명<input id="f-item" type="text" list="sale-products" placeholder="재고 품목 선택" /><datalist id="sale-products"></datalist></label></div>
         <div><label>수량<input id="f-qty" type="number" step="0.01" placeholder="0" /></label></div>
         <div><label>단가(원)<input id="f-price" type="number" step="1" placeholder="0" /></label></div>
         <div><label>금액(원)<input id="f-amt" type="number" step="1" placeholder="자동 계산" /></label></div>
         <div><label>판매일<input id="f-date" type="date" /></label></div>
-        <div><label>채널<select id="f-channel"><option value="STORE">🏪 매장(POS)</option><option value="COUPANG">🛵 쿠팡이츠</option><option value="BAEMIN">🛵 배민</option><option value="YOGIYO">🛵 요기요</option><option value="MEATBONGA">🥩 정육본가</option><option value="ETC">기타</option></select></label></div>
+        <div><label>채널<select id="f-channel"><option value="STORE">매장(POS)</option><option value="COUPANG">쿠팡이츠</option><option value="BAEMIN">배민</option><option value="YOGIYO">요기요</option><option value="MEATBONGA">정육본가</option><option value="ETC">기타</option></select></label></div>
         <div class="full"><label>메모<input id="f-memo" type="text" placeholder="선택" /></label></div>
       </div>
-      <button class="primary" id="saveBtn">💾 매출 저장</button>
+      <button class="primary" id="saveBtn">매출 저장</button>
       <div class="msg" id="msg"></div>
     </div>
   </div>
@@ -130,7 +131,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&l
 function pad(n){ return String(n).padStart(2,"0"); }
 function fmt(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
 const today = fmt(new Date());
-const CHAN = { STORE:{label:"🏪 매장",bg:"#dcfce7",fg:"#166534"}, COUPANG:{label:"🛵 쿠팡이츠",bg:"#e0f2fe",fg:"#075985"}, BAEMIN:{label:"🛵 배민",bg:"#ccfbf1",fg:"#115e59"}, YOGIYO:{label:"🛵 요기요",bg:"#ffe4e6",fg:"#9f1239"}, MEATBONGA:{label:"🥩 정육본가",bg:"#fce7f3",fg:"#9d174d"}, ETC:{label:"기타",bg:"#f3f4f6",fg:"#374151"} };
+const CHAN = { STORE:{label:"매장",bg:"#dcfce7",fg:"#166534"}, COUPANG:{label:"쿠팡이츠",bg:"#e0f2fe",fg:"#075985"}, BAEMIN:{label:"배민",bg:"#ccfbf1",fg:"#115e59"}, YOGIYO:{label:"요기요",bg:"#ffe4e6",fg:"#9f1239"}, MEATBONGA:{label:"정육본가",bg:"#fce7f3",fg:"#9d174d"}, ETC:{label:"기타",bg:"#F2F4F6",fg:"#333D4B"} };
 function chanBadge(c){ const i=CHAN[c]||CHAN.ETC; return "<span style='background:"+i.bg+";color:"+i.fg+";padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap'>"+i.label+"</span>"; }
 
 document.getElementById("f-date").value = today;
@@ -246,7 +247,7 @@ function renderList(rows){
   const tb=document.getElementById("tb");
   if(!rows.length){ tb.innerHTML="<tr><td colspan='9' class='muted'>매출 내역이 없습니다.</td></tr>"; return; }
   tb.innerHTML = rows.map(x=>"<tr"+(x.is_cancelled?" class='is-cancelled'":"")+"><td data-l='판매일시'>"+esc(x.sold_at?new Date(x.sold_at).toLocaleString("ko-KR"):x.sale_date)+"</td>"+
-    "<td data-l='매장' class='m-hide'>"+esc(STORE_NAMES[x.store_id]||chanBadge(x.channel).replace(/<[^>]+>/g,""))+(x.channel&&x.channel!=="STORE"&&STORE_NAMES[x.store_id]?" "+chanBadge(x.channel):"")+"</td><td class='name' data-l='상품'>"+esc(x.item_name)+(x.channel&&x.channel!=="STORE"?" <span class='m-chan'>"+chanBadge(x.channel)+"</span>":"")+(x.needs_mapping&&!x.is_cancelled&&x.product_code?" <a href='sell.html?code="+encodeURIComponent(x.product_code)+"' style='font-size:12px;font-weight:800;color:#2563eb;text-decoration:none'>품목 지정</a>":"")+"</td>"+
+    "<td data-l='매장' class='m-hide'>"+esc(STORE_NAMES[x.store_id]||chanBadge(x.channel).replace(/<[^>]+>/g,""))+(x.channel&&x.channel!=="STORE"&&STORE_NAMES[x.store_id]?" "+chanBadge(x.channel):"")+"</td><td class='name' data-l='상품'>"+esc(x.item_name)+(x.channel&&x.channel!=="STORE"?" <span class='m-chan'>"+chanBadge(x.channel)+"</span>":"")+(x.needs_mapping&&!x.is_cancelled&&x.product_code?" <a href='sell.html?code="+encodeURIComponent(x.product_code)+"' style='font-size:12px;font-weight:800;color:#3182F6;text-decoration:none'>품목 지정</a>":"")+"</td>"+
     "<td class='m-hide' data-l='바코드'>"+esc(x.barcode||"-")+"</td><td class='num' data-l='수량'>"+(x.quantity!=null?won(x.quantity):"-")+"</td>"+
     "<td class='num m-hide' data-l='판매단가'>"+(x.unit_price!=null?won(x.unit_price):"-")+"</td><td class='num m-amt' data-l='판매금액'>"+won(x.amount)+"</td>"+
     "<td class='m-hide' data-l='POS 거래번호'>"+esc(x.external_transaction_id||"-")+"</td><td data-l=''>"+(x.is_cancelled
@@ -289,7 +290,7 @@ if(new URLSearchParams(location.search).get("input")==="1") setTimeout(openInput
 document.getElementById("saveBtn").addEventListener("click", async ()=>{
   const msg=document.getElementById("msg");
   const item=(document.getElementById("f-item").value||"").trim();
-  if(!item){ msg.style.color="#b91c1c"; msg.textContent="품목명을 입력하세요."; return; }
+  if(!item){ msg.style.color="#F04452"; msg.textContent="품목명을 입력하세요."; return; }
   const q=document.getElementById("f-qty").value, p=document.getElementById("f-price").value, a=document.getElementById("f-amt").value;
   const row={
     p_item_name:item, p_quantity:q!==""?Number(q):null, p_unit_price:p!==""?Number(p):null,
@@ -298,7 +299,7 @@ document.getElementById("saveBtn").addEventListener("click", async ()=>{
     p_channel:document.getElementById("f-channel").value,
     p_memo:(document.getElementById("f-memo").value||"").trim()||null
   };
-  msg.style.color="#6b7280"; msg.textContent="저장 중…";
+  msg.style.color="#6B7684"; msg.textContent="저장 중…";
   try{
     const r=await fetch(REST+"/rpc/record_manual_sale",{method:"POST",headers:HW,body:JSON.stringify(row)});
     const result=await r.json().catch(()=>({}));
@@ -307,7 +308,7 @@ document.getElementById("saveBtn").addEventListener("click", async ()=>{
     document.getElementById("f-item").value=""; document.getElementById("f-qty").value=""; document.getElementById("f-price").value=""; document.getElementById("f-amt").value=""; document.getElementById("f-memo").value=""; amtTouched=false;
     load();
     setTimeout(()=>{ closeInput(); msg.textContent=""; }, 700);
-  }catch(e){ msg.style.color="#b91c1c"; msg.textContent="저장 실패: "+e.message; }
+  }catch(e){ msg.style.color="#F04452"; msg.textContent="저장 실패: "+e.message; }
 });
 </script>
 </body>

@@ -7,40 +7,40 @@
 <meta http-equiv="Cache-Control" content="no-store" />
 <title>자동 판매연동 · 정육비서</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#f3f4f6;color:#111827;padding:14px}
-  h1{font-size:21px;margin:2px 0 4px}.sub{color:#6b7280;font-size:13px;margin-bottom:12px;line-height:1.55}
+  *{box-sizing:border-box} body{margin:0;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:#F2F4F6;color:#191F28;padding:14px}
+  h1{font-size:21px;margin:2px 0 4px}.sub{color:#6B7684;font-size:13px;margin-bottom:12px;line-height:1.55}
   .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .card h2{font-size:16px;margin:0 0 12px}.acct{display:flex;align-items:center;gap:10px;background:#dcfce7;color:#166534;border-radius:10px;padding:12px;font-weight:800}
-  .acct.out{background:#fef2f2;color:#b91c1c}.ready-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .ready{border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center;background:#f8fafc}
-  .ready b{display:block;font-size:15px;margin-top:5px}.ready span{font-size:12px;color:#6b7280}.ready.ok{background:#f0fdf4;border-color:#86efac}.ready.ok b{color:#166534}
-  .ready.bad{background:#fef2f2;border-color:#fca5a5}.ready.bad b{color:#b91c1c}
-  button.primary{display:block;width:100%;padding:15px;font-size:16px;font-weight:800;border:0;border-radius:12px;background:#16a34a;color:#fff;cursor:pointer;margin-top:12px}
-  button.primary:disabled{background:#9ca3af;cursor:not-allowed}.field{display:flex;gap:8px;align-items:end;margin-top:12px}.field label{flex:1;font-size:12px;color:#6b7280}
-  a.map-cta{display:none;margin-top:10px;padding:13px 16px;border-radius:11px;background:#2563eb;color:#fff;text-align:center;text-decoration:none;font-size:15px;font-weight:800}
+  .acct.out{background:#fef2f2;color:#F04452}.ready-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ready{border:1px solid #E5E8EB;border-radius:12px;padding:12px;text-align:center;background:#F9FAFB}
+  .ready b{display:block;font-size:15px;margin-top:5px}.ready span{font-size:12px;color:#6B7684}.ready.ok{background:#f0fdf4;border-color:#86efac}.ready.ok b{color:#166534}
+  .ready.bad{background:#fef2f2;border-color:#fca5a5}.ready.bad b{color:#F04452}
+  button.primary{display:block;width:100%;padding:15px;font-size:16px;font-weight:800;border:0;border-radius:12px;background:var(--pk,#E5536B);color:#fff;cursor:pointer;margin-top:12px}
+  button.primary:disabled{background:#8B95A1;cursor:not-allowed}.field{display:flex;gap:8px;align-items:end;margin-top:12px}.field label{flex:1;font-size:12px;color:#6B7684}
+  a.map-cta{display:none;margin-top:10px;padding:13px 16px;border-radius:11px;background:var(--pk,#E5536B);color:#fff;text-align:center;text-decoration:none;font-size:15px;font-weight:800}
   a.map-cta.show{display:block}
-  .field input{display:block;width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;font-size:15px;margin-top:4px}
-  .steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{position:relative;padding:10px 0 10px 34px;border-bottom:1px solid #f1f5f9;font-size:14px;line-height:1.5}
-  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;background:#dc2626;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-  .steps li:last-child{border-bottom:0}.stat{display:flex;gap:8px}.stat .b{flex:1;background:#f8fafc;border-radius:10px;padding:12px;text-align:center}.stat .b b{display:block;font-size:20px}.stat .b span{color:#6b7280;font-size:12px}
+  .field input{display:block;width:100%;padding:11px;border:1px solid #D1D6DB;border-radius:9px;font-size:15px;margin-top:4px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{position:relative;padding:10px 0 10px 34px;border-bottom:1px solid #F2F4F6;font-size:14px;line-height:1.5}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;background:#F04452;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .steps li:last-child{border-bottom:0}.stat{display:flex;gap:8px}.stat .b{flex:1;background:#F9FAFB;border-radius:10px;padding:12px;text-align:center}.stat .b b{display:block;font-size:20px}.stat .b span{color:#6B7684;font-size:12px}
   .notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.55;margin-top:10px}
-  .success{background:#f0fdf4;border-color:#86efac;color:#166534}.error{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+  .success{background:#f0fdf4;border-color:#86efac;color:#166534}.error{background:#fef2f2;border-color:#fca5a5;color:#F04452}
   details.tech{margin-top:12px;border:1px solid #dbeafe;border-radius:12px;background:#eff6ff;padding:12px}
-  details.tech summary{cursor:pointer;color:#1d4ed8;font-weight:800}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-  .tech-grid label{font-size:12px;color:#475569}.tech-grid input{width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-  a.link{color:#2563eb;font-weight:800;text-decoration:none}.test-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.test-flow div{background:#f8fafc;border-radius:10px;padding:12px;text-align:center;font-size:13px}.test-flow b{display:block;margin-bottom:4px}
-  .field-check{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.field-check div{border:1px solid #e5e7eb;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.5;background:#fff}.field-check b{display:block;color:#111827;margin-bottom:3px}.danger-note{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:12px;font-size:13px;line-height:1.55;margin-top:10px}
+  details.tech summary{cursor:pointer;color:#1B64DA;font-weight:800}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .tech-grid label{font-size:12px;color:#4E5968}.tech-grid input{width:100%;margin-top:4px;padding:10px;border:1px solid #D1D6DB;border-radius:8px;font-size:15px}
+  a.link{color:#3182F6;font-weight:800;text-decoration:none}.test-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.test-flow div{background:#F9FAFB;border-radius:10px;padding:12px;text-align:center;font-size:13px}.test-flow b{display:block;margin-bottom:4px}
+  .field-check{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.field-check div{border:1px solid #E5E8EB;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.5;background:#fff}.field-check b{display:block;color:#191F28;margin-bottom:3px}.danger-note{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:12px;font-size:13px;line-height:1.55;margin-top:10px}
   .loghead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.loghead h2{margin:0}
-  .log-clear{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .log-clear{border:1px solid #D1D6DB;background:#fff;color:#333D4B;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
   .loglist{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;margin-top:8px}
-  .logrow{border:1px solid #e5e7eb;border-radius:10px;padding:9px 11px;background:#fff}
-  .logrow .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#6b7280}
-  .logrow .bc{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:16px;letter-spacing:.5px;margin:4px 0 2px;color:#111827;word-break:break-all}
-  .logrow .meta{font-size:13px;color:#374151;line-height:1.45}
+  .logrow{border:1px solid #E5E8EB;border-radius:10px;padding:9px 11px;background:#fff}
+  .logrow .top{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B7684}
+  .logrow .bc{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:16px;letter-spacing:.5px;margin:4px 0 2px;color:#191F28;word-break:break-all}
+  .logrow .meta{font-size:13px;color:#333D4B;line-height:1.45}
   .badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
-  .badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#b91c1c}
-  .logtime{margin-left:auto;color:#9ca3af;font-size:11px;font-variant-numeric:tabular-nums}
-  .log-empty{color:#9ca3af;font-size:13px;text-align:center;padding:20px 0}
+  .badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#F04452}
+  .logtime{margin-left:auto;color:#8B95A1;font-size:11px;font-variant-numeric:tabular-nums}
+  .log-empty{color:#8B95A1;font-size:13px;text-align:center;padding:20px 0}
   /* 휴대폰: 설치는 계산대 PC에서 하므로 설치 화면 대신 'PC로 주소 보내기'와 연결 상태만 보여 준다 */
   .phone-only{display:none}
   html.mt-phone .phone-only{display:block}
@@ -48,15 +48,16 @@
   .phone-card ol{margin:6px 0 14px;padding-left:20px;line-height:1.8;font-size:15px}
   .phone-card .row{display:flex;gap:8px;flex-wrap:wrap}
   .phone-card .row>*{flex:1 1 140px;min-height:48px;font-size:15px;font-weight:800;border-radius:10px;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}
-  .phone-card .ghost-btn{background:#fff;border:1px solid #cbd5e1;color:#111827;cursor:pointer}
-  .phone-card .addr{margin:10px 0;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:16px;font-weight:800;text-align:center;word-break:break-all}
+  .phone-card .ghost-btn{background:#fff;border:1px solid #D1D6DB;color:#191F28;cursor:pointer}
+  .phone-card .addr{margin:10px 0;padding:10px 12px;border-radius:10px;background:#F9FAFB;border:1px dashed #D1D6DB;font-size:16px;font-weight:800;text-align:center;word-break:break-all}
   @media(max-width:640px){.ready-grid,.test-flow,.tech-grid,.field-check{grid-template-columns:1fr}.stat{flex-wrap:wrap}.stat .b{min-width:28%}}
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <h1>POS 원클릭 자동 연동</h1>
   <div class="card phone-only phone-card" id="phone-card">
-    <h2>🖥️ POS 연결은 계산대 PC에서 합니다</h2>
+    <h2>POS 연결은 계산대 PC에서 합니다</h2>
     <ol>
       <li>계산대 PC에서 아래 주소를 엽니다.</li>
       <li>빨간 <b>설치 프로그램 받기</b> 버튼을 눌러 설치합니다. (약 5분)</li>
@@ -64,8 +65,8 @@
     </ol>
     <div class="addr" id="pc-addr">meatos.vercel.app/connect</div>
     <div class="row">
-      <button class="primary" type="button" id="send-pc">📤 PC로 주소 보내기</button>
-      <a class="ghost-btn" id="sms-pc" href="#">💬 문자로 보내기</a>
+      <button class="primary" type="button" id="send-pc">PC로 주소 보내기</button>
+      <a class="ghost-btn" id="sms-pc" href="#">문자로 보내기</a>
     </div>
     <div class="sub" id="send-msg" style="margin:10px 0 0"></div>
     <div class="sub" style="margin:12px 0 0">설치가 끝나면 아래 <b>연동 상태</b>에서 휴대폰으로 확인할 수 있어요. <a class="link" href="#" id="show-pc">PC 설치 화면 그대로 보기</a></div>
@@ -80,7 +81,7 @@
       <div class="ready" id="r-map"><span>3. 품목 지정 (선택)</span><b>확인 중</b></div>
     </div>
     <div class="field"><label>POS 단말 이름<input id="device" value="POS01" maxlength="40" /></label></div>
-    <div class="field"><label>판매 기록 방식<select id="record-mode" style="width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px"><option value="record" selected>매출 기록 (권장)</option><option value="observe">관찰만 · 매출·재고 미반영 (현장 검증용)</option></select></label></div>
+    <div class="field"><label>판매 기록 방식<select id="record-mode" style="width:100%;margin-top:4px;padding:10px;border:1px solid #D1D6DB;border-radius:8px;font-size:15px"><option value="record" selected>매출 기록 (권장)</option><option value="observe">관찰만 · 매출·재고 미반영 (현장 검증용)</option></select></label></div>
     <details class="tech">
       <summary>설치기사용 · 쿠팡이츠 무인 자동수집 설정</summary>
       <div class="sub" style="margin:8px 0 0">사장님이 매일 입력하는 항목이 아닙니다. 설치할 때 쿠팡이츠 전표 출력과 저울 라벨 출력의 수신 전용 COM 포트를 한 번 연결합니다.</div>
@@ -176,7 +177,7 @@
       try{ await navigator.share({ title:"정육비서 POS 연결", text:text, url:url }); return; }catch(e){ if(e && e.name==="AbortError") return; }
     }
     var ok = await copy();
-    msg.style.color = ok ? "#166534" : "#b91c1c";
+    msg.style.color = ok ? "#166534" : "#F04452";
     msg.innerHTML = ok ? "✓ 주소를 복사했어요. 카카오톡 <b>나와의 채팅</b>에 붙여넣고, PC 카카오톡에서 눌러 여세요."
                        : "복사하지 못했습니다. 위 주소를 PC 인터넷 주소창에 직접 입력해 주세요.";
   });
@@ -221,7 +222,7 @@ async function preflight(){
   setReady("r-company",READY.company,READY.company?(STORE_NAME+" 연결됨"):"기업 승인·기본매장 필요");
   const acct=document.getElementById("acct");
   acct.className=READY.company?"acct":"acct out";
-  acct.textContent=READY.company?("🏪 "+STORE_NAME+" · 기업 매장 연결 완료"):"기업 계정 또는 기본매장 연결이 필요합니다.";
+  acct.textContent=READY.company?(""+STORE_NAME+" · 기업 매장 연결 완료"):"기업 계정 또는 기본매장 연결이 필요합니다.";
   if(!READY.company){setReady("r-stock",false,"기업 연결 후 확인");setReady("r-map",false,"기업 연결 후 확인");updateInstallButton();return}
   try{
     const storeFilter=STORE_ID?"&store_id=eq."+encodeURIComponent(STORE_ID):"";
@@ -407,7 +408,7 @@ function renderAgentHealth(rows){
       bits.push("마지막 캡처: "+fmtAgo(r.last_used_at));
       if(r.agent_version)bits.push("버전: "+esc(r.agent_version));
     }
-    const errorLine=r.last_error?('<div class="meta" style="color:#b91c1c;margin-top:3px">최근 오류: '+esc(r.last_error)+' ('+fmtAgo(r.last_error_at)+')</div>'):"";
+    const errorLine=r.last_error?('<div class="meta" style="color:#F04452;margin-top:3px">최근 오류: '+esc(r.last_error)+' ('+fmtAgo(r.last_error_at)+')</div>'):"";
     return '<div class="logrow"><div class="top"><span class="badge '+cls+'">'+label+'</span>'
       +'<span>'+esc(r.device||"POS01")+'</span>'
       +'<span class="logtime">'+esc(r.store_name||"")+'</span></div>'

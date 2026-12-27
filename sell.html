@@ -8,38 +8,39 @@
 <title>판매 스캔 · 정육비서</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,sans-serif; background:#f3f4f6; color:#111827; padding:14px; }
+  body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; background:#F2F4F6; color:#191F28; padding:14px; }
   h1 { font-size:19px; margin:2px 0 4px; }
-  .sub { color:#6b7280; font-size:13px; margin-bottom:12px; }
-  .scan { background:#111827; border-radius:14px; padding:16px; margin-bottom:12px; }
-  .scan input { width:100%; padding:16px; font-size:20px; font-weight:800; text-align:center; border:2px solid #16a34a; border-radius:12px; }
-  .scan .hint { color:#9ca3af; font-size:12px; text-align:center; margin-top:8px; }
+  .sub { color:#6B7684; font-size:13px; margin-bottom:12px; }
+  .scan { background:#fff; border-radius:20px; padding:18px; margin-bottom:12px; }
+  .scan input { width:100%; padding:16px; font-size:20px; font-weight:800; text-align:center; border:2px solid var(--pk,#E5536B); border-radius:14px; background:#fff; color:#191F28; }
+  .scan .hint { color:#8B95A1; font-size:12px; text-align:center; margin-top:8px; }
   .kpis { display:flex; gap:8px; margin-bottom:12px; }
   .kpi { flex:1; background:#fff; border-radius:12px; padding:12px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .kpi b { display:block; font-size:18px; } .kpi span { color:#6b7280; font-size:12px; }
+  .kpi b { display:block; font-size:18px; } .kpi span { color:#6B7684; font-size:12px; }
   .card { background:#fff; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .card h2 { font-size:15px; margin:0 0 10px; }
-  label { font-size:12px; color:#6b7280; display:block; margin-top:8px; }
-  input.f, select.f { width:100%; padding:11px; border:1px solid #d1d5db; border-radius:8px; font-size:15px; margin-top:4px; }
-  button.primary { width:100%; margin-top:12px; padding:13px; font-size:16px; font-weight:800; border:none; border-radius:10px; background:#16a34a; color:#fff; cursor:pointer; }
-  button.gray { background:#e5e7eb; color:#111827; }
+  label { font-size:12px; color:#6B7684; display:block; margin-top:8px; }
+  input.f, select.f { width:100%; padding:11px; border:1px solid #D1D6DB; border-radius:8px; font-size:15px; margin-top:4px; }
+  button.primary { width:100%; margin-top:12px; padding:13px; font-size:16px; font-weight:800; border:none; border-radius:10px; background:var(--pk,#E5536B); color:#fff; cursor:pointer; }
+  button.gray { background:#E5E8EB; color:#191F28; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th,td { border-bottom:1px solid #eef2f7; padding:9px 6px; text-align:left; white-space:nowrap; }
-  th { background:#f8fafc; color:#374151; } td.num,th.num { text-align:right; }
+  th,td { border-bottom:1px solid #F2F4F6; padding:9px 6px; text-align:left; white-space:nowrap; }
+  th { background:#F9FAFB; color:#333D4B; } td.num,th.num { text-align:right; }
   td.name { white-space:normal; font-weight:600; }
   .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#166534; color:#fff; padding:12px 20px; border-radius:999px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:100000; display:none; max-width:92vw; text-align:center; }
   .toast.warn { background:#92400e; }
-  .muted { color:#6b7280; padding:10px; text-align:center; }
+  .muted { color:#6B7684; padding:10px; text-align:center; }
   .unmapped-tag { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:11px; font-weight:800; }
-  .map-link { margin-left:6px; border:0; background:none; color:#2563eb; font-weight:800; font-size:12px; cursor:pointer; padding:0; }
+  .map-link { margin-left:6px; border:0; background:none; color:#3182F6; font-weight:800; font-size:12px; cursor:pointer; padding:0; }
   .chans { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px; }
   @media (max-width:520px){ .chans { grid-template-columns:repeat(3,1fr); } }
-  .chan { white-space:nowrap; min-width:0; padding:10px 4px; border-radius:10px; border:2px solid #374151; background:#1f2937; color:#e5e7eb; font-size:14px; font-weight:800; cursor:pointer; }
-  .chan.on { border-color:#16a34a; background:#16a34a; color:#fff; }
-  .scan.delivery { background:#7c2d12; } .scan.delivery input { border-color:#f97316; } .scan.delivery .chan.on { border-color:#f97316; background:#f97316; }
+  .chan { white-space:nowrap; min-width:0; padding:10px 4px; border-radius:12px; border:0; background:#F2F4F6; color:#4E5968; font-size:14px; font-weight:700; cursor:pointer; }
+  .chan.on { background:var(--pk,#E5536B); color:#fff; }
+  .scan.delivery { background:#FFF6EE; } .scan.delivery input { border-color:#FF8A3D; } .scan.delivery .chan.on { background:#FF8A3D; }
   .chan-tag { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:#ffedd5; color:#9a3412; font-size:11px; font-weight:800; }
-  .bulk-link { display:block; text-align:center; margin:-4px 0 12px; font-size:13px; font-weight:800; color:#2563eb; text-decoration:none; }
+  .bulk-link { display:block; text-align:center; margin:-4px 0 12px; font-size:13px; font-weight:800; color:#3182F6; text-decoration:none; }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <h1>판매 스캔</h1>
@@ -47,16 +48,16 @@
 
   <div class="scan" id="scan-box">
     <div class="chans" role="group" aria-label="판매 채널">
-      <button type="button" class="chan on" data-ch="STORE">🏪 매장</button>
-      <button type="button" class="chan" data-ch="COUPANG">🛵 쿠팡이츠</button>
-      <button type="button" class="chan" data-ch="BAEMIN">🛵 배민</button>
-      <button type="button" class="chan" data-ch="MEATBONGA">🥩 정육본가</button>
+      <button type="button" class="chan on" data-ch="STORE">매장</button>
+      <button type="button" class="chan" data-ch="COUPANG">쿠팡이츠</button>
+      <button type="button" class="chan" data-ch="BAEMIN">배민</button>
+      <button type="button" class="chan" data-ch="MEATBONGA">정육본가</button>
       <button type="button" class="chan" data-ch="ETC">기타 온라인</button>
     </div>
     <input id="scan" type="text" inputmode="numeric" aria-label="상품 바코드 스캔" placeholder="여기를 누르고 바코드를 스캔하세요" autocomplete="off" />
     <div class="hint" id="scan-hint">품목 등록이 없어도 저울 라벨 금액은 바로 매출로 잡힙니다. 품목은 나중에 한 번만 지정하면 됩니다.</div>
   </div>
-  <a class="bulk-link" href="plu-import.html">🏷️ 저울 품목을 한 번에 등록하기 (라벨 사진 · 품목표)</a>
+  <a class="bulk-link" href="plu-import.html">저울 품목을 한 번에 등록하기 (라벨 사진 · 품목표)</a>
 
   <div class="kpis">
     <div class="kpi"><b id="k-cnt">0</b><span>이 화면에서 기록한 판매</span></div>
@@ -64,8 +65,8 @@
   </div>
 
   <div class="card" id="learn" style="display:none">
-    <h2 id="l-title">🏷️ 품목 지정</h2>
-    <div style="color:#6b7280;font-size:13px" id="l-desc">바코드 <b id="l-code"></b> — 어떤 품목인가요? 한 번만 지정하면 지난 판매까지 자동으로 바뀝니다.</div>
+    <h2 id="l-title">품목 지정</h2>
+    <div style="color:#6B7684;font-size:13px" id="l-desc">바코드 <b id="l-code"></b> — 어떤 품목인가요? 한 번만 지정하면 지난 판매까지 자동으로 바뀝니다.</div>
     <label>품목<input class="f" id="l-name" list="prodlist" placeholder="예: 냉장 삼겹살" /></label>
     <datalist id="prodlist"></datalist>
     <label id="l-price-label">100g당 단가(원)<input class="f" id="l-price" type="number" step="1" placeholder="예: 2500" /></label>
@@ -74,7 +75,7 @@
   </div>
 
   <div class="card" id="confirm" style="display:none">
-    <h2>⚖️ 판매 확인</h2>
+    <h2>판매 확인</h2>
     <div style="font-weight:800" id="c-name"></div>
     <label>중량(kg)<input class="f" id="c-qty" type="number" step="0.001" /></label>
     <label>금액(원)<input class="f" id="c-amt" type="number" step="1" /></label>
@@ -82,7 +83,7 @@
   </div>
 
   <div class="card">
-    <h2>방금 기록한 판매 <span style="font-weight:400;color:#6b7280;font-size:13px">(취소·반품은 매출현황에서 판매취소)</span></h2>
+    <h2>방금 기록한 판매 <span style="font-weight:400;color:#6B7684;font-size:13px">(취소·반품은 매출현황에서 판매취소)</span></h2>
     <div style="overflow-x:auto"><table>
       <thead><tr><th>시간</th><th class="name">품목</th><th class="num">중량(kg)</th><th class="num">금액</th></tr></thead>
       <tbody id="tb"><tr><td colspan="4" class="muted">스캔을 시작하세요.</td></tr></tbody>

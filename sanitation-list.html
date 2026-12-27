@@ -8,12 +8,12 @@
   <title>축산물 월별 위생 점검표 · 정육비서</title>
   <style>
     :root {
-      --brand:#c91624; --ink:#172033; --muted:#687386; --line:#dfe4eb;
-      --surface:#fff; --page:#f4f6f9; --good:#16803c; --normal:#b66a00;
-      --bad:#c91624; --blue:#2367d1;
+      --brand:#E5536B; --ink:#191F28; --muted:#6B7684; --line:#E5E8EB;
+      --surface:#fff; --page:#F2F4F6; --good:#16803c; --normal:#b66a00;
+      --bad:#E5536B; --blue:#3182F6;
     }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--page); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+    body { margin:0; background:var(--page); color:var(--ink); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; }
     button { font:inherit; }
     .page { width:min(1480px,calc(100% - 28px)); margin:0 auto; padding:22px 0 46px; }
     .hero,.summary-card,.sheet,.advice { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 28px rgba(23,32,51,.06); }
@@ -25,7 +25,7 @@
     #month-label { min-width:132px; text-align:center; font-size:21px; font-weight:900; }
     .actions { justify-self:end; display:flex; gap:8px; }
     .btn { min-height:44px; border:0; border-radius:11px; padding:0 15px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-    .btn-secondary { background:#edf1f6; color:var(--ink); }
+    .btn-secondary { background:#F2F4F6; color:var(--ink); }
     .btn-primary { background:var(--brand); color:#fff; }
     .btn-blue { background:var(--blue); color:#fff; }
     .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0; }
@@ -41,14 +41,14 @@
     .table-scroll { overflow:auto; max-height:68vh; }
     table { border-collapse:separate; border-spacing:0; min-width:1550px; width:100%; }
     th,td { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:7px 4px; text-align:center; font-size:12px; }
-    thead th { position:sticky; top:0; z-index:4; background:#edf1f6; color:#465164; }
+    thead th { position:sticky; top:0; z-index:4; background:#F2F4F6; color:#465164; }
     th.item-head,td.item-name { position:sticky; left:0; z-index:3; min-width:238px; max-width:238px; text-align:left; padding-left:10px; background:#fff; font-weight:750; }
     thead th.item-head { z-index:6; background:#e8edf4; }
     td.item-name small { display:block; color:var(--muted); margin-bottom:2px; }
     td.score-cell { min-width:39px; font-weight:900; }
     .score-10 { color:var(--good); background:#f0fbf3; }
     .score-5 { color:var(--normal); background:#fff9ec; }
-    .score-1 { color:var(--bad); background:#fff1f2; }
+    .score-1 { color:var(--bad); background:#FFF1F3; }
     .daily-total th,.daily-total td { background:#f7f9fc; font-weight:900; }
     .daily-total th { position:sticky; left:0; z-index:3; text-align:left; padding-left:10px; }
     .daily-total td.target { color:var(--good); }
@@ -137,6 +137,7 @@
       .advice { padding:16px; }
     }
   </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <script src="header.js"></script>

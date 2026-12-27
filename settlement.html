@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
   :root{
-    --brand-red:#C51624; --brand-red-dark:#9F101C; --brand-red-soft:#FFF2F3; --brand-red-border:#F2B8BE;
-    --info-blue:#2463D4; --success-green:#0F7A3B; --warning-orange:#E58A00; --danger-red:#D71F2B;
-    --bg-page:#F6F7F9; --bg-card:#FFFFFF; --text-primary:#17191D; --text-secondary:#50555D; --text-muted:#6B7280;
-    --border-default:#E4E7EB; --divider:#ECEEF1; --radius-sm:10px; --radius-md:12px; --radius-lg:14px; --radius-panel:16px;
+    --brand-red:#E5536B; --brand-red-dark:#C23A52; --brand-red-soft:#FFF1F3; --brand-red-border:#F8C7CF;
+    --info-blue:#3182F6; --success-green:#0F7A3B; --warning-orange:#E58A00; --danger-red:#F04452;
+    --bg-page:#F2F4F6; --bg-card:#FFFFFF; --text-primary:#191F28; --text-secondary:#4E5968; --text-muted:#6B7684;
+    --border-default:#E5E8EB; --divider:#F2F4F6; --radius-sm:10px; --radius-md:12px; --radius-lg:14px; --radius-panel:16px;
     --shadow-card:0 4px 18px rgba(16,24,40,.06); --safe-b:env(safe-area-inset-bottom,0px);
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -32,7 +32,7 @@
   .calwrap { overflow-x:auto; }
   table.cal { width:100%; border-collapse:collapse; font-size:12px; min-width:520px; }
   table.cal th, table.cal td { border:1px solid var(--divider); padding:4px; text-align:right; vertical-align:top; height:52px; }
-  table.cal thead th { background:#374151; color:#fff; text-align:center; height:auto; padding:6px; font-weight:700; }
+  table.cal thead th { background:#333D4B; color:#fff; text-align:center; height:auto; padding:6px; font-weight:700; }
   table.cal thead th.sun { color:#fecaca; } table.cal thead th.sat { color:#bfdbfe; }
   table.cal td.empty { background:#fafafa; }
   table.cal td.daycell { cursor:pointer; }
@@ -42,23 +42,23 @@
   table.cal td .dn { text-align:left; color:var(--text-muted); font-weight:700; }
   table.cal td.sun .dn, table.cal td.hol .dn { color:var(--danger-red); }
   table.cal td .da { color:var(--success-green); font-weight:800; font-size:12px; margin-top:6px; }
-  table.cal .sumcol { background:#f8fafc; font-weight:800; text-align:right; color:var(--text-primary); }
-  table.cal tfoot td { background:#111827; color:#fff; font-weight:800; }
+  table.cal .sumcol { background:#F9FAFB; font-weight:800; text-align:right; color:var(--text-primary); }
+  table.cal tfoot td { background:#191F28; color:#fff; font-weight:800; }
   table.cal tfoot .mtot-l { text-align:center; }
   /* 목록 */
   table.lst { width:100%; border-collapse:collapse; font-size:14px; }
   table.lst th, table.lst td { border-bottom:1px solid var(--divider); padding:10px 6px; text-align:left; white-space:nowrap; }
-  table.lst th { background:#f8fafc; color:var(--text-secondary); } table.lst td.num,table.lst th.num { text-align:right; }
+  table.lst th { background:#F9FAFB; color:var(--text-secondary); } table.lst td.num,table.lst th.num { text-align:right; }
   .muted { color:var(--text-muted); padding:14px; text-align:center; font-size:13.5px; }
   .link { color:var(--info-blue); cursor:pointer; font-weight:700; font-size:13px; }
   .cc { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
   .st { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:800; }
   .st.SCHEDULED { background:#dbeafe; color:#1e40af; } .st.PAID { background:#dcfce7; color:#166534; } .st.HOLD { background:#fef3c7; color:#92400e; }
   .paybtn { min-height:34px; padding:6px 12px; border:1px solid var(--success-green); border-radius:8px; background:#fff; color:var(--success-green); font-size:12px; font-weight:800; cursor:pointer; }
-  .paybtn:disabled { border-color:#d1d5db; color:#9ca3af; cursor:not-allowed; }
+  .paybtn:disabled { border-color:#D1D6DB; color:#8B95A1; cursor:not-allowed; }
   .notice { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:11px 12px; font-size:13px; line-height:1.55; margin-bottom:12px; }
   .notice a { color:#b45309; font-weight:800; }
-  .notice.blue { background:#eff6ff; border-color:#bfdbfe; color:#1e40af; } .notice.blue a{ color:#1d4ed8; }
+  .notice.blue { background:#eff6ff; border-color:#bfdbfe; color:#1e40af; } .notice.blue a{ color:#1B64DA; }
 
   /* ---- 폼 공통 (모바일 최적화: 큰 터치영역, 16px 입력폰트로 iOS 확대 방지) ---- */
   .field { margin-bottom:12px; }
@@ -134,12 +134,12 @@
 
   .cgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
   .cgrid .wd { text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); padding:4px 0 6px; }
-  .cgrid .wd.sun { color:#E5484D; } .cgrid .wd.sat { color:#3B82F6; }
+  .cgrid .wd.sun { color:#E5484D; } .cgrid .wd.sat { color:#3182F6; }
   body.mt-app-shell .cday { min-height:58px; height:58px; padding:4px 0 0; border:0; border-radius:12px; background:transparent; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; font:inherit; color:var(--text-primary); }
   .cday .n { width:28px; height:28px; line-height:28px; border-radius:50%; font-size:14px; font-weight:700; }
-  .cday.sun .n, .cday.hol .n { color:#E5484D; } .cday.sat .n { color:#3B82F6; }
+  .cday.sun .n, .cday.hol .n { color:#E5484D; } .cday.sat .n { color:#3182F6; }
   .cday .a { font-size:11.5px; font-weight:800; color:var(--pk-dark); letter-spacing:-.03em; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .cday .a.paid { color:#9CA3AF; font-weight:700; }
+  .cday .a.paid { color:#8B95A1; font-weight:700; }
   .cday.today .n { box-shadow:inset 0 0 0 2px var(--pk); color:var(--pk-dark); }
   .cday.sel .n { background:var(--pk); color:#fff; box-shadow:none; }
   .cday.sel { background:var(--pk-soft); }
@@ -159,7 +159,7 @@
   .dright b { display:block; font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
   .dright .st, .dright .paybtn { margin-top:4px; }
   body.mt-app-shell .paybtn { min-height:30px; padding:3px 10px; border:1px solid var(--pk); border-radius:999px; background:#fff; color:var(--pk-dark); font-size:12px; font-weight:800; cursor:pointer; }
-  body.mt-app-shell .paybtn:disabled { border-color:#d1d5db; color:#9ca3af; cursor:not-allowed; }
+  body.mt-app-shell .paybtn:disabled { border-color:#D1D6DB; color:#8B95A1; cursor:not-allowed; }
   .st.SCHEDULED { background:var(--pk-soft); color:var(--pk-text); }
   .dempty { color:var(--text-muted); text-align:center; padding:18px 8px; font-size:14px; }
   .dgroup + .dgroup { margin-top:4px; }
@@ -180,9 +180,10 @@
   body.mt-app-shell button.primary:disabled { background:#c7c9cd!important; border-color:#c7c9cd!important; }
   @media (max-width:420px){ .hero-amt { font-size:30px; } .hero-row b { font-size:14px; } }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
-  <h1>💳 카드 입금</h1>
+  <h1>카드 입금</h1>
   <div class="pg-sub">여신금융협회 <b>카드매출 통합조회(무료)</b> 계정을 <b>한 번만</b> 연결하면, 카드사별로 <b>언제 · 얼마가</b> 들어오는지 자동으로 보여 드립니다.</div>
 
   <div class="notice" id="demoNotice" style="display:none">
@@ -230,7 +231,7 @@
   </section>
 
   <div class="card" id="octoverCard">
-    <h2>🔄 카드매출 자동조회 <span class="r">Octover 연동</span></h2>
+    <h2>카드매출 자동조회 <span class="r">Octover 연동</span></h2>
     <div class="sub" id="ov-intro" style="margin:0 0 8px">여신금융협회 통합조회 계정을 <b>최초 1회만</b> 연결해두면, 이후에는 아이디·비밀번호를 다시 입력할 필요 없이 버튼 한 번으로 조회합니다. 비밀번호는 옥토버 공개키로 암호화해서만 저장하며, 원문은 저장하지 않습니다.</div>
     <div id="ov-loading" class="muted">연결 상태 확인 중…</div>
 
@@ -250,7 +251,7 @@
           <label>통합조회 비밀번호</label>
           <div class="pwwrap"><input id="reg-pw" type="password" autocomplete="current-password" placeholder="비밀번호" /><button type="button" class="pwtoggle" data-target="reg-pw">표시</button></div>
         </div>
-        <button class="primary" id="reg-run">🔗 계정 연결하기</button>
+        <button class="primary" id="reg-run">계정 연결하기</button>
         <div class="msg" id="reg-msg"></div>
       </div>
 
@@ -268,7 +269,7 @@
 
         <!-- Step 1: 본인인증 -->
         <div class="step-pane on" data-pane="1">
-          <div class="step-title">👤 대표자 본인인증</div>
+          <div class="step-title">대표자 본인인증</div>
           <div class="field"><label>대표자 성명</label><input id="su-name" type="text" autocomplete="name" placeholder="홍길동" data-req="1" /><div class="err">대표자 성명을 입력하세요.</div></div>
           <div class="field"><label>주민번호 앞 7자리</label><input id="su-regno" type="text" inputmode="numeric" maxlength="7" placeholder="예: 8001011" autocomplete="off" data-req="1" /><div class="hint">뒤 6자리는 입력하지 않습니다.</div><div class="err">주민번호 앞 7자리를 입력하세요.</div></div>
           <div class="frm">
@@ -281,7 +282,7 @@
 
         <!-- Step 2: 계정설정 -->
         <div class="step-pane" data-pane="2">
-          <div class="step-title">🔐 새 통합조회 계정 만들기</div>
+          <div class="step-title">새 통합조회 계정 만들기</div>
           <div class="field"><label>사용할 아이디</label><input id="su-id" type="text" autocomplete="username" data-req="1" /><div class="err">사용할 아이디를 입력하세요.</div></div>
           <div class="field">
             <label>사용할 비밀번호</label>
@@ -293,7 +294,7 @@
 
         <!-- Step 3: 가맹점 정보 -->
         <div class="step-pane" data-pane="3">
-          <div class="step-title">🏪 가맹점(사업자) 정보</div>
+          <div class="step-title">가맹점(사업자) 정보</div>
           <div class="frm">
             <div class="field"><label>사업자번호(10자리)</label><input id="su-bizno" type="text" inputmode="numeric" maxlength="10" autocomplete="off" data-req="1" /><div class="err">사업자번호를 입력하세요.</div></div>
             <div class="field"><label>법인/생년월일 번호</label><input id="su-bubin" type="text" inputmode="numeric" maxlength="13" autocomplete="off" data-req="1" /><div class="hint">개인사업자는 생년월일8자리+뒤5자리</div><div class="err">법인번호를 입력하세요.</div></div>
@@ -320,7 +321,7 @@
             </select></div>
           </div>
           <div class="field"><label>결제계좌번호</label><input id="su-acctno" type="text" inputmode="numeric" autocomplete="off" data-req="1" /><div class="err">결제계좌번호를 입력하세요.</div></div>
-          <div class="step-nav"><button class="ghost" type="button" data-prev="2">이전</button><button class="primary" id="su-run" type="button">📝 가입하고 연결하기</button></div>
+          <div class="step-nav"><button class="ghost" type="button" data-prev="2">이전</button><button class="primary" id="su-run" type="button">가입하고 연결하기</button></div>
         </div>
         <div class="msg" id="su-msg"></div>
       </div>
@@ -333,7 +334,7 @@
         <div class="field"><label>조회 시작일</label><input id="ov-start" type="date" /></div>
         <div class="field"><label>조회 종료일</label><input id="ov-end" type="date" /></div>
       </div>
-      <button class="primary" id="ov-run">🔍 지금 조회하기</button>
+      <button class="primary" id="ov-run">지금 조회하기</button>
       <div class="msg" id="ov-msg"></div>
     </div>
   </div>
@@ -357,10 +358,10 @@ const today = fmt(new Date());
 
 const CARD_COLORS = {
   "신한":{bg:"#e0f2fe",fg:"#075985"}, "삼성":{bg:"#dbeafe",fg:"#1e3a8a"}, "KB국민":{bg:"#fef9c3",fg:"#854d0e"},
-  "현대":{bg:"#f3f4f6",fg:"#111827"}, "롯데":{bg:"#fee2e2",fg:"#991b1b"}, "BC":{bg:"#fce7f3",fg:"#9d174d"},
+  "현대":{bg:"#F2F4F6",fg:"#191F28"}, "롯데":{bg:"#fee2e2",fg:"#D22030"}, "BC":{bg:"#fce7f3",fg:"#9d174d"},
   "하나":{bg:"#dcfce7",fg:"#166534"}, "우리":{bg:"#e0e7ff",fg:"#3730a3"}, "NH농협":{bg:"#ecfccb",fg:"#3f6212"}
 };
-function cardBadge(c){ const i=CARD_COLORS[c]||{bg:"#f3f4f6",fg:"#374151"}; return "<span class='cc' style='background:"+i.bg+";color:"+i.fg+"'>"+esc(c)+"</span>"; }
+function cardBadge(c){ const i=CARD_COLORS[c]||{bg:"#F2F4F6",fg:"#333D4B"}; return "<span class='cc' style='background:"+i.bg+";color:"+i.fg+"'>"+esc(c)+"</span>"; }
 
 let HOLIDAYS = new Set(); // 'YYYY-MM-DD'
 let ROWS = [];
@@ -387,7 +388,7 @@ function kday(dsv){ const d=new Date(dsv+"T00:00:00"); return (d.getMonth()+1)+"
 function wonU(v){ return won(Math.round(Number(v)||0))+"원"; }
 function sumBy(arr, key){ return arr.reduce((s,r)=>s+(Number(r[key])||0),0); }
 function cardIcon(c){
-  const i=CARD_COLORS[c]||{bg:"#f3f4f6",fg:"#374151"};
+  const i=CARD_COLORS[c]||{bg:"#F2F4F6",fg:"#333D4B"};
   const t=String(c||"?").replace(/^KB/,"").replace(/^NH/,"").slice(0,1);
   return "<span class='cic' style='background:"+i.bg+";color:"+i.fg+"' aria-hidden='true'>"+esc(t)+"</span>";
 }
@@ -679,18 +680,18 @@ if(regRunBtn) regRunBtn.addEventListener("click", async ()=>{
   const msg=document.getElementById("reg-msg");
   const idEl=document.getElementById("reg-id"), pwEl=document.getElementById("reg-pw");
   const octoverId=idEl.value.trim(), octoverPw=pwEl.value;
-  if(!octoverId||!octoverPw){ msg.style.color="#b91c1c"; msg.textContent="아이디·비밀번호를 모두 입력하세요."; return; }
+  if(!octoverId||!octoverPw){ msg.style.color="#F04452"; msg.textContent="아이디·비밀번호를 모두 입력하세요."; return; }
   regRunBtn.disabled=true; regRunBtn.textContent="연결 중…";
-  msg.style.color="#6b7280"; msg.textContent="계정 확인 중…";
+  msg.style.color="#6B7684"; msg.textContent="계정 확인 중…";
   try{
     const j = await octoverCall("register", { octoverId, octoverPw });
     msg.style.color="#166534"; msg.textContent="✓ 연결 완료.";
     ovShowLinked(j.octoverId || octoverId);
   }catch(e){
-    msg.style.color="#b91c1c"; msg.textContent="연결 실패: "+e.message;
+    msg.style.color="#F04452"; msg.textContent="연결 실패: "+e.message;
   }finally{
     pwEl.value="";
-    regRunBtn.disabled=false; regRunBtn.textContent="🔗 계정 연결하기";
+    regRunBtn.disabled=false; regRunBtn.textContent="계정 연결하기";
   }
 });
 
@@ -698,7 +699,7 @@ if(regRunBtn) regRunBtn.addEventListener("click", async ()=>{
 const suRunBtn=document.getElementById("su-run");
 if(suRunBtn) suRunBtn.addEventListener("click", async ()=>{
   const msg=document.getElementById("su-msg");
-  if(!window.__suValidateAll()){ msg.style.color="#b91c1c"; msg.textContent="비어 있는 항목을 입력해주세요."; return; }
+  if(!window.__suValidateAll()){ msg.style.color="#F04452"; msg.textContent="비어 있는 항목을 입력해주세요."; return; }
   const val=id=>{ const el=document.getElementById(id); return el ? el.value.trim() : ""; };
   const payload={
     wantId: val("su-id"), wantPw: document.getElementById("su-pw").value,
@@ -710,18 +711,18 @@ if(suRunBtn) suRunBtn.addEventListener("click", async ()=>{
   };
   const required=["wantId","wantPw","name","regNo7","email","phoneNum","bizNo","bubinNo","merchantName","ownerName","ownerBirth","acctNo"];
   const missing=required.filter(k=>!payload[k]);
-  if(missing.length){ msg.style.color="#b91c1c"; msg.textContent="모든 항목을 입력하세요. (미입력: "+missing.join(", ")+")"; return; }
+  if(missing.length){ msg.style.color="#F04452"; msg.textContent="모든 항목을 입력하세요. (미입력: "+missing.join(", ")+")"; return; }
   suRunBtn.disabled=true; suRunBtn.textContent="가입 처리 중…";
-  msg.style.color="#6b7280"; msg.textContent="여신협회 통합조회 회원가입 진행 중… (최대 1분 정도 걸릴 수 있습니다)";
+  msg.style.color="#6B7684"; msg.textContent="여신협회 통합조회 회원가입 진행 중… (최대 1분 정도 걸릴 수 있습니다)";
   try{
     const j = await octoverCall("signup", payload);
     msg.style.color="#166534"; msg.textContent="✓ 가입 및 연결 완료.";
     ovShowLinked(j.octoverId || payload.wantId);
   }catch(e){
-    msg.style.color="#b91c1c"; msg.textContent="가입 실패: "+e.message;
+    msg.style.color="#F04452"; msg.textContent="가입 실패: "+e.message;
   }finally{
     document.getElementById("su-pw").value="";
-    suRunBtn.disabled=false; suRunBtn.textContent="📝 가입하고 연결하기";
+    suRunBtn.disabled=false; suRunBtn.textContent="가입하고 연결하기";
   }
 });
 
@@ -734,18 +735,18 @@ const ovRunBtn=document.getElementById("ov-run");
 if(ovRunBtn) ovRunBtn.addEventListener("click", async ()=>{
   const msg=document.getElementById("ov-msg");
   const startDate=document.getElementById("ov-start").value, endDate=document.getElementById("ov-end").value;
-  if(!startDate||!endDate){ msg.style.color="#b91c1c"; msg.textContent="조회 기간을 입력하세요."; return; }
+  if(!startDate||!endDate){ msg.style.color="#F04452"; msg.textContent="조회 기간을 입력하세요."; return; }
   ovRunBtn.disabled=true; ovRunBtn.textContent="조회 중…";
-  msg.style.color="#6b7280"; msg.textContent="여신협회 통합조회 접속 중… (최대 1분 정도 걸릴 수 있습니다)";
+  msg.style.color="#6B7684"; msg.textContent="여신협회 통합조회 접속 중… (최대 1분 정도 걸릴 수 있습니다)";
   try{
     const j = await octoverCall("query", { startDate, endDate });
     msg.style.color="#166534";
     msg.textContent="✓ "+j.collected+"건 조회 · "+j.saved+"건 등록/갱신 완료.";
     await loadRows();
   }catch(e){
-    msg.style.color="#b91c1c"; msg.textContent="조회 실패: "+e.message;
+    msg.style.color="#F04452"; msg.textContent="조회 실패: "+e.message;
   }finally{
-    ovRunBtn.disabled=false; ovRunBtn.textContent="🔍 지금 조회하기";
+    ovRunBtn.disabled=false; ovRunBtn.textContent="지금 조회하기";
   }
 });
 

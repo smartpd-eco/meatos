@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#C51624" />
+  <meta name="theme-color" content="#E5536B" />
   <meta http-equiv="Cache-Control" content="no-store" />
   <meta name="application-name" content="정육비서" />
   <meta name="apple-mobile-web-app-title" content="정육비서" />
@@ -34,7 +34,7 @@
     .ai-briefing__refresh { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-primary); font-size: 24px; transition: var(--transition); }
     .ai-briefing__refresh:hover { background: var(--border-default); }
     .ai-briefing__refresh.is-loading { animation: refresh-spin .8s linear infinite; }
-    .ai-tip-ticker { min-width:0; height:30px; overflow:hidden; border-radius:999px; background:linear-gradient(90deg,#fff7ed,#fff1f2); border:1px solid #f4d2c0; color:#7f3423; }
+    .ai-tip-ticker { min-width:0; height:30px; overflow:hidden; border-radius:999px; background:linear-gradient(90deg,#fff7ed,#FFF1F3); border:1px solid #f4d2c0; color:#7f3423; }
     .ai-tip-ticker__track { display:flex; align-items:center; width:max-content; min-width:100%; height:100%; white-space:nowrap; will-change:transform; animation:ai-tip-marquee 18s linear infinite; }
     .ai-tip-ticker__text { display:block; padding-right:var(--ai-ticker-gap,100vw); font-size:13px; font-weight:750; }
 
@@ -61,8 +61,8 @@
     .deposit-box { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 14px 16px; border-radius: 14px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; text-decoration: none; transition: var(--transition); }
     .deposit-box:hover { background: #dbeafe; border-color: #93c5fd; transform: translateY(-1px); }
     .deposit-box:focus-visible { outline: 3px solid rgba(37,99,212,.28); outline-offset: 2px; }
-    .deposit-box__title { font-size: 15px; font-weight: 800; color: #1d4ed8; margin-bottom: 2px; }
-    .deposit-box__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; color: #475569; font-weight: 600; }
+    .deposit-box__title { font-size: 15px; font-weight: 800; color: #1B64DA; margin-bottom: 2px; }
+    .deposit-box__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; color: #4E5968; font-weight: 600; }
     .deposit-box__row b { font-size: 17px; font-weight: 800; color: #1e3a8a; letter-spacing: -.02em; }
     @media (min-width: 1024px) { .mgmt-wrap { padding-bottom: 8px; } .mgmt-left .management-item { padding: 6px 0; } .deposit-box { padding: 10px 16px; } }
     @media (max-width: 639px) {
@@ -93,10 +93,10 @@
     .mo-br { display: none; }
     .sanitation-actions { display: flex; align-items: center; gap: 10px; }
     .sanitation-status-button { min-height: 36px; display:inline-flex; align-items:center; justify-content:center; padding:0 13px; border-radius:10px; border:1px solid transparent; text-decoration:none; font-size:13px; font-weight:900; white-space:nowrap; }
-    .sanitation-status-button--pending { background:#e96f65; border-color:#dc5c52; color:#fff; box-shadow:0 3px 10px rgba(220,92,82,.18); }
+    .sanitation-status-button--pending { background:var(--pk,#E5536B); border-color:#dc5c52; color:#fff; box-shadow:0 3px 10px rgba(220,92,82,.18); }
     .sanitation-status-button--pending:hover { background:#dc5c52; }
-    .sanitation-status-button--complete { background:#e8f1ff; border-color:#a9c8f5; color:#1f5fbf; cursor:default; }
-    .monthly-sanitation-link { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 10px; background: #eef4ff; color: #1f5fbf; border: 1px solid #c9dcfb; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .sanitation-status-button--complete { background:#e8f1ff; border-color:#a9c8f5; color:#3182F6; cursor:default; }
+    .monthly-sanitation-link { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 10px; background: #eef4ff; color: #3182F6; border: 1px solid #c9dcfb; text-decoration: none; font-size: 13px; font-weight: 800; white-space: nowrap; }
     .monthly-sanitation-link:hover { background: #dfeaff; }
 
     /* CTA Card */
@@ -118,7 +118,7 @@
     .kpi-card--purchase .kpi-card__icon { background: #ecfdf3; color: var(--success-green); }
     .kpi-card--sales .kpi-card__icon { background: #eff6ff; color: var(--info-blue); }
     .kpi-card--stock .kpi-card__icon { background: #fff7ed; color: var(--warning-orange); }
-    .kpi-card--alert .kpi-card__icon { background: #fff1f2; color: var(--danger-red); }
+    .kpi-card--alert .kpi-card__icon { background: #FFF1F3; color: var(--danger-red); }
     .kpi-card__title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
 
     .kpi-card__body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-bottom: var(--space-2); }
@@ -276,6 +276,7 @@
     .footer-links a { color: var(--text-secondary); text-decoration: none; padding: 4px 2px; }
     .footer-links a:hover { text-decoration: underline; }
   </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <div class="container">
@@ -288,8 +289,8 @@
           <h2 class="ai-briefing__title">오늘의 AI 브리핑</h2>
           <div class="ai-tip-ticker" id="ai-tip-ticker" role="status" aria-label="오늘의 날씨와 정육 추천">
             <div class="ai-tip-ticker__track">
-              <span class="ai-tip-ticker__text" id="ai-tip-text">✨ 오늘 날씨에 어울리는 정육 메뉴를 살펴보고 있어요.</span>
-              <span class="ai-tip-ticker__text" id="ai-tip-text-copy" aria-hidden="true">✨ 오늘 날씨에 어울리는 정육 메뉴를 살펴보고 있어요.</span>
+              <span class="ai-tip-ticker__text" id="ai-tip-text">오늘 날씨에 어울리는 정육 메뉴를 살펴보고 있어요.</span>
+              <span class="ai-tip-ticker__text" id="ai-tip-text-copy" aria-hidden="true">오늘 날씨에 어울리는 정육 메뉴를 살펴보고 있어요.</span>
             </div>
           </div>
           <div class="ai-briefing__meta">
@@ -446,8 +447,8 @@
     <div class="ui-card" style="width:100%;max-width:360px">
       <div id="picker-title" style='font-size:18px;font-weight:800;margin-bottom:6px'>거래명세서 입력</div>
       <div style='color:var(--text-secondary);font-size:13px;margin-bottom:14px'>입력 방식을 선택하세요</div>
-      <button id='oc' class="btn btn-primary" style="width:100%; margin-bottom:10px; height: 56px;">📷 사진 찍기</button>
-      <button id='of' class="btn btn-secondary" style="width:100%; margin-bottom:10px; height: 56px; color: var(--info-blue); border-color: var(--info-blue);">📁 파일 불러오기</button>
+      <button id='oc' class="btn btn-primary" style="width:100%; margin-bottom:10px; height: 56px;">사진 찍기</button>
+      <button id='of' class="btn btn-secondary" style="width:100%; margin-bottom:10px; height: 56px; color: var(--info-blue); border-color: var(--info-blue);">파일 불러오기</button>
       <button id='ox' class="btn btn-secondary" style="width:100%; height: 44px;">닫기</button>
     </div>
   </div>
@@ -753,7 +754,7 @@
       } else {
         sanitationEl.innerHTML = '<a class="sanitation-status-button sanitation-status-button--pending" href="sanitation.html">미작성 · 작성하기</a>';
         kSanitationEl.textContent = "미작성";
-        kSanitationDot.style.color = "#e96f65";
+        kSanitationDot.style.color = "#E5536B";
       }
 
       document.getElementById("k-alert").textContent = (expiryCount + (sanitationDone ? 0 : 1)) + " 건";

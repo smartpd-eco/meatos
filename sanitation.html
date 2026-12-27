@@ -8,12 +8,12 @@
   <title>축산물 일일 위생 점검표 · 정육비서</title>
   <style>
     :root {
-      --brand:#c91624; --brand-soft:#fff1f2; --ink:#172033; --muted:#687386;
-      --line:#dfe4eb; --surface:#fff; --page:#f4f6f9; --good:#16803c;
-      --normal:#b66a00; --bad:#c91624; --blue:#2367d1;
+      --brand:#E5536B; --brand-soft:#FFF1F3; --ink:#191F28; --muted:#6B7684;
+      --line:#E5E8EB; --surface:#fff; --page:#F2F4F6; --good:#16803c;
+      --normal:#b66a00; --bad:#E5536B; --blue:#3182F6;
     }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--page); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif; }
+    body { margin:0; background:var(--page); color:var(--ink); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; }
     button,input,select,textarea { font:inherit; }
     .page { width:min(1120px,calc(100% - 28px)); margin:0 auto; padding:24px 0 48px; }
     .hero,.sheet,.score-panel,.comment-card { background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 28px rgba(23,32,51,.06); }
@@ -22,7 +22,7 @@
     .sub { margin:0; color:var(--muted); line-height:1.55; }
     .top-actions { display:flex; gap:8px; flex-wrap:wrap; }
     .btn { border:0; border-radius:11px; min-height:44px; padding:0 16px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-    .btn-secondary { background:#edf1f6; color:var(--ink); }
+    .btn-secondary { background:#F2F4F6; color:var(--ink); }
     .btn-blue { background:var(--blue); color:#fff; }
     .btn-primary { background:var(--brand); color:#fff; }
     .legend { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
@@ -32,9 +32,9 @@
     .legend-item.normal { border-color:#f3cf96; background:#fff9ec; color:var(--normal); }
     .legend-item.bad { border-color:#f1b8be; background:#fff3f4; color:var(--bad); }
     .sheet { overflow:hidden; }
-    .meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; padding:18px 20px; border-bottom:1px solid var(--line); background:#fbfcfe; }
-    label.field { display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:800; color:#4d5869; }
-    .field input,.field select,textarea { width:100%; min-height:44px; border:1px solid #cfd6e0; border-radius:10px; background:#fff; padding:10px 12px; color:var(--ink); }
+    .meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; padding:18px 20px; border-bottom:1px solid var(--line); background:#F9FAFB; }
+    label.field { display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:800; color:#4E5968; }
+    .field input,.field select,textarea { width:100%; min-height:44px; border:1px solid #D1D6DB; border-radius:10px; background:#fff; padding:10px 12px; color:var(--ink); }
     .table-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; min-width:820px; }
     th,td { border-bottom:1px solid var(--line); padding:12px 10px; vertical-align:middle; }
@@ -129,6 +129,7 @@
       .temp-evidence input { min-height:44px; font-size:16px; }
     }
   </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
   <script src="header.js"></script>
@@ -364,7 +365,7 @@
 
     async function loadDate() {
       const message = byId("save-message");
-      message.style.color = "#687386";
+      message.style.color = "#6B7684";
       message.textContent = "점검표를 불러오는 중입니다.";
       try {
         const selectedDate = byId("work-date").value;
@@ -377,14 +378,14 @@
         const latest = await getLatestTemplate(selectedDate);
         applyExisting(latest);
         if (latest) {
-          message.style.color = "#1f5fbf";
+          message.style.color = "#3182F6";
           message.textContent = `${latest.work_date} 최종 작성 양식을 불러왔습니다. 점검일은 ${selectedDate}로 유지되며, 오늘 상태를 확인한 뒤 저장해 주세요.`;
         } else {
           message.textContent = "이전에 저장된 양식이 없어 새 점검표로 시작합니다.";
         }
       } catch (error) {
         applyExisting(null);
-        message.style.color = "#c91624";
+        message.style.color = "#E5536B";
         message.textContent = error.message;
       }
     }
@@ -393,7 +394,7 @@
       const result = scoring.calculate(evaluations);
       const message = byId("save-message");
       if (!result.isComplete) {
-        message.style.color = "#c91624";
+        message.style.color = "#E5536B";
         message.textContent = `미평가 항목 ${result.remaining}개가 있습니다. 10개 항목을 모두 평가하세요.`;
         return;
       }
@@ -419,7 +420,7 @@
         memo:byId("finding-note").value.trim() || null,
         signature:{ worker:byId("worker-signature").value.trim(), manager:byId("manager-signature").value.trim() }
       };
-      message.style.color = "#687386";
+      message.style.color = "#6B7684";
       message.textContent = "저장 중입니다.";
       byId("save-button").disabled = true;
       try {
@@ -434,7 +435,7 @@
         message.style.color = "#16803c";
         message.textContent = `${row.work_date} 축산물 일일 위생 점검표가 ${result.total}점으로 저장됐습니다.`;
       } catch (error) {
-        message.style.color = "#c91624";
+        message.style.color = "#E5536B";
         message.textContent = `저장 실패: ${error.message}`;
       } finally {
         byId("save-button").disabled = false;

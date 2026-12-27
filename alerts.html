@@ -8,32 +8,32 @@
 <title>알림현황 · 정육비서</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,sans-serif; background:#f3f4f6; color:#111827; padding:14px; }
+  body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; background:#F2F4F6; color:#191F28; padding:14px; }
   h1 { font-size:19px; margin:2px 0 4px; }
-  .sub { color:#6b7280; font-size:13px; margin-bottom:12px; }
+  .sub { color:#6B7684; font-size:13px; margin-bottom:12px; }
   .bar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-  .bar a { flex:1; text-align:center; padding:12px; border-radius:10px; background:#16a34a; color:#fff; text-decoration:none; font-weight:700; }
-  .bar a.alt { background:#e5e7eb; color:#111827; }
+  .bar a { flex:1; text-align:center; padding:12px; border-radius:10px; background:var(--pk,#E5536B); color:#fff; text-decoration:none; font-weight:700; }
+  .bar a.alt { background:#E5E8EB; color:#191F28; }
   .kpis { display:flex; gap:8px; margin-bottom:14px; }
   .kpi { flex:1; border-radius:12px; padding:14px 8px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   .kpi b { display:block; font-size:22px; } .kpi span { font-size:12px; }
-  .k-exp { background:#fee2e2; color:#b91c1c; } .k-danger { background:#ffedd5; color:#c2410c; } .k-warn { background:#fef9c3; color:#a16207; }
-  .card { background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:8px; box-shadow:0 1px 3px rgba(0,0,0,.08); border-left:6px solid #d1d5db; }
-  .card.exp { border-left-color:#dc2626; } .card.danger { border-left-color:#ea580c; } .card.warn { border-left-color:#ca8a04; }
+  .k-exp { background:#fee2e2; color:#F04452; } .k-danger { background:#ffedd5; color:#c2410c; } .k-warn { background:#fef9c3; color:#a16207; }
+  .card { background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:8px; box-shadow:0 1px 3px rgba(0,0,0,.08); border-left:6px solid #D1D6DB; }
+  .card.exp { border-left-color:#F04452; } .card.danger { border-left-color:#ea580c; } .card.warn { border-left-color:#ca8a04; }
   .r1 { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
   .nm { font-weight:800; font-size:15px; }
   .badge { padding:2px 10px; border-radius:999px; font-weight:800; font-size:12px; white-space:nowrap; }
-  .b-exp { background:#fee2e2; color:#b91c1c; } .b-danger { background:#ffedd5; color:#c2410c; } .b-warn { background:#fef9c3; color:#a16207; } .b-ok { background:#dcfce7; color:#166534; }
-  .meta { color:#6b7280; font-size:13px; margin-top:4px; }
-  .muted { color:#6b7280; font-size:14px; padding:16px; text-align:center; }
-  .tracelink { color:#2563eb; text-decoration:none; font-weight:700; }
+  .b-exp { background:#fee2e2; color:#F04452; } .b-danger { background:#ffedd5; color:#c2410c; } .b-warn { background:#fef9c3; color:#a16207; } .b-ok { background:#dcfce7; color:#166534; }
+  .meta { color:#6B7684; font-size:13px; margin-top:4px; }
+  .muted { color:#6B7684; font-size:14px; padding:16px; text-align:center; }
+  .tracelink { color:#3182F6; text-decoration:none; font-weight:700; }
   .sechdr { font-weight:800; margin:14px 0 6px; }
   .sanitation-panel { margin-bottom:12px; border-radius:14px; padding:14px; }
   .sanitation-panel.pending { background:#fff0ee; color:#a83d35; border:1px solid #f2b5af; }
-  .sanitation-panel.complete { background:#e8f1ff; color:#1f5fbf; border:1px solid #a9c8f5; }
+  .sanitation-panel.complete { background:#e8f1ff; color:#3182F6; border:1px solid #a9c8f5; }
   .sanitation-panel__message { font-weight:850; margin-bottom:9px; }
   .sanitation-button { width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; border-radius:11px; font-weight:900; text-align:center; }
-  .sanitation-button.pending { background:#e96f65; color:#fff; text-decoration:none; box-shadow:0 3px 10px rgba(220,92,82,.18); }
+  .sanitation-button.pending { background:var(--pk,#E5536B); color:#fff; text-decoration:none; box-shadow:0 3px 10px rgba(220,92,82,.18); }
   .sanitation-button.complete { background:#2f6fd0; color:#fff; opacity:.78; cursor:default; }
   #trace-print-area { display:none; }
   @media print {
@@ -41,6 +41,7 @@
     #trace-print-area { display:block !important; padding:8px 4px; }
   }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
 <script src="header.js?v=20260728-data-loader-2"></script>
@@ -61,7 +62,7 @@
 window.__MEATOS_DETAIL_LOAD_GUARD = setTimeout(function () {
   var target = document.getElementById("list");
   if (target && /불러오는 중/.test(target.textContent || "")) {
-    target.innerHTML = "<div class='muted'>데이터 연결이 지연되고 있습니다.<br><button type='button' onclick='location.reload()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700'>페이지 새로고침</button></div>";
+    target.innerHTML = "<div class='muted'>데이터 연결이 지연되고 있습니다.<br><button type='button' onclick='location.reload()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:var(--pk,#E5536B);color:#fff;font-weight:700'>페이지 새로고침</button></div>";
   }
 }, 10000);
 </script>
@@ -124,32 +125,32 @@ async function load(){
       if(m.n<0){ cls="exp";bcls="b-exp";label="만료 "+(-m.n)+"일 지남"; }
       else if(m.n<=1){ cls="danger";bcls="b-danger";label="D-"+m.n; }
       else { cls="warn";bcls="b-warn";label="D-"+m.n; }
-      const trace = m.trace_no ? " · <a href='#' class='tracelink' data-no=\""+esc(m.trace_no)+"\">이력 🔎</a>" : "";
+      const trace = m.trace_no ? " · <a href='#' class='tracelink' data-no=\""+esc(m.trace_no)+"\">이력</a>" : "";
       return "<div class='card "+cls+"'><div class='r1'><span class='nm'>"+esc(m.raw_product_name||"-")+"</span><span class='badge "+bcls+"'>"+label+"</span></div>"+
         "<div class='meta'>유통기한 "+esc(m.expiry_date)+" · 중량 "+kg(m.quantity)+"kg · "+esc(m.supplier_name||"-")+trace+"</div></div>";
     }).join("");
-  }catch(e){ document.getElementById("list").innerHTML = "<div class='muted'>불러오기 실패: "+esc(e.message)+"<br><button type='button' onclick='load()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700'>다시 시도</button></div>"; }
+  }catch(e){ document.getElementById("list").innerHTML = "<div class='muted'>불러오기 실패: "+esc(e.message)+"<br><button type='button' onclick='load()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:var(--pk,#E5536B);color:#fff;font-weight:700'>다시 시도</button></div>"; }
 }
 load();
 
 // 이력번호 조회 패널
 const TRACE_FN = "https://pkrsiqjzllyiafwpskll.functions.supabase.co/trace-lookup";
 function _ymd(s){ s=String(s||""); return /^\d{8}$/.test(s)?s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8):s; }
-function _trow(l,v){ return v?"<div style='display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9'><span style='color:#6b7280'>"+l+"</span><b style='text-align:right'>"+esc(v)+"</b></div>":""; }
+function _trow(l,v){ return v?"<div style='display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F2F4F6'><span style='color:#6B7684'>"+l+"</span><b style='text-align:right'>"+esc(v)+"</b></div>":""; }
 function _species(s){ return String(s||"").replace("PIG","돼지").replace("CATTLE","소").replace("|LOT_NO"," 묶음").replace("|PIG_NO"," 이력").replace("|CATTLE_NO"," 개체"); }
 function _importBody(t,i){
-  const warn=(i.salePrhibt==="Y"||i.recallTarget==="Y")?"<div style='background:#fee2e2;color:#b91c1c;border-radius:10px;padding:10px;font-weight:800;margin-bottom:8px'>⚠️ 판매금지·회수대상 이력입니다. 판매 전 확인하세요."+(i.recallContent?"<div style='font-weight:600;font-size:13px;margin-top:4px'>"+esc(i.recallContent)+"</div>":"")+"</div>":"";
+  const warn=(i.salePrhibt==="Y"||i.recallTarget==="Y")?"<div style='background:#fee2e2;color:#F04452;border-radius:10px;padding:10px;font-weight:800;margin-bottom:8px'>⚠️ 판매금지·회수대상 이력입니다. 판매 전 확인하세요."+(i.recallContent?"<div style='font-weight:600;font-size:13px;margin-top:4px'>"+esc(i.recallContent)+"</div>":"")+"</div>":"";
   return "<div style='font-size:15px;font-weight:800;margin-bottom:2px'>이력번호 "+esc(t)+"</div>"+
-    "<div style='display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:8px'>🌍 수입 축산물</div>"+warn+
+    "<div style='display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:8px'>수입 축산물</div>"+warn+
     _trow("품목", i.itemNm)+_trow("부위", i.partNm)+
-    _trow("🌍 원산지", i.nationNm)+
-    _trow("🔪 도축장", i.butcheryPlaceNm)+_trow("도축기간", i.butcheryYmd)+
-    _trow("🏭 가공장", i.processPlaceNm)+_trow("가공기간", i.processYmd)+
+    _trow("원산지", i.nationNm)+
+    _trow("도축장", i.butcheryPlaceNm)+_trow("도축기간", i.butcheryYmd)+
+    _trow("가공장", i.processPlaceNm)+_trow("가공기간", i.processYmd)+
     _trow("수출업체", i.exporterNm)+_trow("수입업체", i.importerNm)+
     _trow("B/L 번호", i.blNo)+_trow("소비기한", i.consumeYmd)+
-    "<div style='margin-top:10px'><a href='https://www.meatwatch.go.kr' target='_blank' style='color:#2563eb;font-size:13px'>MEATWATCH 공식 조회 ›</a></div>";
+    "<div style='margin-top:10px'><a href='https://www.meatwatch.go.kr' target='_blank' style='color:#3182F6;font-size:13px'>MEATWATCH 공식 조회 ›</a></div>";
 }
-function _tm(){ let m=document.getElementById("trace-modal"); if(!m){ m=document.createElement("div"); m.id="trace-modal"; m.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px"; m.innerHTML="<div style='background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:16px'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b style='font-size:17px'>🔎 축산물 이력정보</b><span style='display:flex;gap:6px'><button id='trace-print' onclick='_printTrace()' style='border:none;background:#2563eb;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700'>🖨️ 출력</button><button id='trace-close' style='border:none;background:#e5e7eb;border-radius:8px;padding:6px 12px;font-weight:700'>닫기</button></span></div><div id='trace-body'></div></div>"; document.body.appendChild(m); m.addEventListener("click",e=>{if(e.target===m)m.style.display="none";}); m.querySelector("#trace-close").addEventListener("click",()=>m.style.display="none"); } return m; }
+function _tm(){ let m=document.getElementById("trace-modal"); if(!m){ m=document.createElement("div"); m.id="trace-modal"; m.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px"; m.innerHTML="<div style='background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:16px'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b style='font-size:17px'>축산물 이력정보</b><span style='display:flex;gap:6px'><button id='trace-print' onclick='_printTrace()' style='border:none;background:var(--pk,#E5536B);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700'>출력</button><button id='trace-close' style='border:none;background:#E5E8EB;border-radius:8px;padding:6px 12px;font-weight:700'>닫기</button></span></div><div id='trace-body'></div></div>"; document.body.appendChild(m); m.addEventListener("click",e=>{if(e.target===m)m.style.display="none";}); m.querySelector("#trace-close").addEventListener("click",()=>m.style.display="none"); } return m; }
 let _curTraceNo="", _curTraceInfo=null;
 function _pv(v){ return (v==null||v==="")?"-":esc(v); }
 function _printDoc(i){
@@ -191,25 +192,25 @@ function _printDoc(i){
     "<div class='flow'><span class='st'>사육</span><span class='ar'>›</span><span class='st'>도축</span><span class='ar'>›</span><span class='st'>가공</span><span class='ar'>›</span><span class='st cur'>판매</span></div>";
   }
   return "<style>"+
-    "#trace-print-area{font-family:system-ui,'Malgun Gothic',sans-serif;color:#111827}"+
-    "#trace-print-area .thead{display:flex;justify-content:space-between;font-size:11px;color:#6b7280;margin-bottom:14px}"+
-    "#trace-print-area .tbox{display:flex;align-items:center;gap:16px;border:1px solid #cbd5e1;border-radius:6px;padding:14px 18px;margin-bottom:18px}"+
-    "#trace-print-area .tbox .tl{color:#2563eb;font-weight:800;font-size:15px}"+
-    "#trace-print-area .tbox .tn{border:2px solid #2563eb;border-radius:6px;padding:8px 22px;font-size:20px;font-weight:800;letter-spacing:1px}"+
+    "#trace-print-area{font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:#191F28}"+
+    "#trace-print-area .thead{display:flex;justify-content:space-between;font-size:11px;color:#6B7684;margin-bottom:14px}"+
+    "#trace-print-area .tbox{display:flex;align-items:center;gap:16px;border:1px solid #D1D6DB;border-radius:6px;padding:14px 18px;margin-bottom:18px}"+
+    "#trace-print-area .tbox .tl{color:#3182F6;font-weight:800;font-size:15px}"+
+    "#trace-print-area .tbox .tn{border:2px solid #3182F6;border-radius:6px;padding:8px 22px;font-size:20px;font-weight:800;letter-spacing:1px}"+
     "#trace-print-area .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}"+
-    "#trace-print-area .brand .bt{font-size:19px;font-weight:900;color:#1f2937}"+
-    "#trace-print-area .brand .bsep{width:1px;height:22px;background:#d1d5db}"+
-    "#trace-print-area .brand .bsub{font-size:16px;font-weight:700;color:#374151}"+
+    "#trace-print-area .brand .bt{font-size:19px;font-weight:900;color:#333D4B}"+
+    "#trace-print-area .brand .bsep{width:1px;height:22px;background:#D1D6DB}"+
+    "#trace-print-area .brand .bsub{font-size:16px;font-weight:700;color:#333D4B}"+
     "#trace-print-area .sc{font-size:14px;font-weight:800;border-bottom:2px solid #16a34a;padding-bottom:5px;margin:16px 0 0}"+
     "#trace-print-area .sc em{font-size:11px;color:#ea580c;font-weight:600;font-style:normal;margin-left:6px}"+
     "#trace-print-area table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}"+
-    "#trace-print-area th,#trace-print-area td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:middle}"+
-    "#trace-print-area th{background:#f8fafc;color:#374151;font-weight:700;white-space:nowrap;width:120px}"+
-    "#trace-print-area .note{color:#dc2626;font-size:11px;text-align:center;margin-top:18px}"+
+    "#trace-print-area th,#trace-print-area td{border:1px solid #E5E8EB;padding:8px 10px;text-align:left;vertical-align:middle}"+
+    "#trace-print-area th{background:#F9FAFB;color:#333D4B;font-weight:700;white-space:nowrap;width:120px}"+
+    "#trace-print-area .note{color:#F04452;font-size:11px;text-align:center;margin-top:18px}"+
     "#trace-print-area .flow{display:flex;align-items:center;justify-content:center;gap:6px;padding:22px 0}"+
-    "#trace-print-area .flow .st{width:74px;height:74px;border-radius:50%;border:2px solid #cbd5e1;color:#6b7280;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}"+
-    "#trace-print-area .flow .st.cur{background:#16a34a;border-color:#16a34a;color:#fff}"+
-    "#trace-print-area .flow .ar{color:#9ca3af;font-size:22px;font-weight:800}"+
+    "#trace-print-area .flow .st{width:74px;height:74px;border-radius:50%;border:2px solid #D1D6DB;color:#6B7684;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}"+
+    "#trace-print-area .flow .st.cur{background:var(--pk,#E5536B);border-color:#16a34a;color:#fff}"+
+    "#trace-print-area .flow .ar{color:#8B95A1;font-size:22px;font-weight:800}"+
     "</style><div class='doc'>"+inner+"</div>";
 }
 function _printTrace(){
@@ -224,12 +225,12 @@ function _printTrace(){
   window.print();
   setTimeout(function(){ document.body.classList.remove("trace-printing"); document.title=old; }, 800);
 }
-async function openTrace(no){ const t=String(no||"").trim(); if(!t) return; _curTraceNo=t; const m=_tm(),body=m.querySelector("#trace-body"); body.innerHTML="<div style='color:#6b7280;padding:20px;text-align:center'>이력번호 "+esc(t)+"<br>조회 중...</div>"; m.style.display="flex";
+async function openTrace(no){ const t=String(no||"").trim(); if(!t) return; _curTraceNo=t; const m=_tm(),body=m.querySelector("#trace-body"); body.innerHTML="<div style='color:#6B7684;padding:20px;text-align:center'>이력번호 "+esc(t)+"<br>조회 중...</div>"; m.style.display="flex";
   try{ const r=await fetch(TRACE_FN+"?traceNo="+encodeURIComponent(t),{headers:H,signal:AbortSignal.timeout(30000)}); const b=await r.json(),i=b.info||{}; _curTraceInfo=i;
     if((b.source||i.source)==="import"){ body.innerHTML=_importBody(t,i); return; }
-    if(!b.ok){ body.innerHTML="<div style='padding:6px 2px'>이 번호의 <b>국내</b> 이력정보가 없습니다.<div style='color:#6b7280;font-size:13px;margin-top:4px'>아래에서 이 번호로 바로 조회하세요.</div></div><div style='margin-top:12px;display:flex;gap:8px'><a href='http://www.meatwatch.go.kr/cs/dst/bdi/selectDistbHistInfoDetailAjaxPopup.do?searchWrd2="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700'>🌍 수입 이력</a><a href='https://www.mtrace.go.kr/search.do?mtraceNo="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#e5e7eb;color:#111827;text-decoration:none;font-weight:700'>🇰🇷 국내 이력제</a></div>"; return; }
-    body.innerHTML="<div style='font-size:15px;font-weight:800;margin-bottom:6px'>이력번호 "+esc(t)+"</div>"+_trow("축종",_species(i.species))+_trow("🔪 도축장",i.butcheryPlaceNm)+_trow("도축장 주소",i.butcheryPlaceAddr)+_trow("도축일자",_ymd(i.butcheryYmd))+_trow("도축검사",i.butcheryResult==="Y"?"합격":i.butcheryResult)+_trow("등급",i.grade)+_trow("🏠 농장주소",i.farmAddr)+_trow("사육자",i.farmerNm)+_trow("포장처리업소",i.processPlaceNm);
-  }catch(e){ body.innerHTML="<div style='padding:10px;color:#b91c1c'>조회 실패: "+esc(e.name==="TimeoutError"?"시간 초과":e.message)+"</div>"; } }
+    if(!b.ok){ body.innerHTML="<div style='padding:6px 2px'>이 번호의 <b>국내</b> 이력정보가 없습니다.<div style='color:#6B7684;font-size:13px;margin-top:4px'>아래에서 이 번호로 바로 조회하세요.</div></div><div style='margin-top:12px;display:flex;gap:8px'><a href='http://www.meatwatch.go.kr/cs/dst/bdi/selectDistbHistInfoDetailAjaxPopup.do?searchWrd2="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:var(--pk,#E5536B);color:#fff;text-decoration:none;font-weight:700'>수입 이력</a><a href='https://www.mtrace.go.kr/search.do?mtraceNo="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#E5E8EB;color:#191F28;text-decoration:none;font-weight:700'>🇰🇷 국내 이력제</a></div>"; return; }
+    body.innerHTML="<div style='font-size:15px;font-weight:800;margin-bottom:6px'>이력번호 "+esc(t)+"</div>"+_trow("축종",_species(i.species))+_trow("도축장",i.butcheryPlaceNm)+_trow("도축장 주소",i.butcheryPlaceAddr)+_trow("도축일자",_ymd(i.butcheryYmd))+_trow("도축검사",i.butcheryResult==="Y"?"합격":i.butcheryResult)+_trow("등급",i.grade)+_trow("농장주소",i.farmAddr)+_trow("사육자",i.farmerNm)+_trow("포장처리업소",i.processPlaceNm);
+  }catch(e){ body.innerHTML="<div style='padding:10px;color:#F04452'>조회 실패: "+esc(e.name==="TimeoutError"?"시간 초과":e.message)+"</div>"; } }
 document.addEventListener("click",function(e){ const a=e.target.closest&&e.target.closest(".tracelink"); if(a){ e.preventDefault(); openTrace(a.dataset.no); } });
 </script>
 </body>

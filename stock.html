@@ -8,113 +8,113 @@
 <title>재고 현황 · 정육비서</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,sans-serif; background:#f3f4f6; color:#111827; padding:14px; }
+  body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; background:#F2F4F6; color:#191F28; padding:14px; }
   h1 { font-size:19px; margin:2px 0 4px; }
-  .sub { color:#6b7280; font-size:13px; margin-bottom:12px; }
+  .sub { color:#6B7684; font-size:13px; margin-bottom:12px; }
   .bar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-  .bar a { flex:1; text-align:center; padding:12px; border-radius:10px; background:#16a34a; color:#fff; text-decoration:none; font-weight:700; }
-  .bar a.alt { background:#e5e7eb; color:#111827; }
-  input#q { width:100%; padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; margin-bottom:12px; }
+  .bar a { flex:1; text-align:center; padding:12px; border-radius:10px; background:var(--pk,#E5536B); color:#fff; text-decoration:none; font-weight:700; }
+  .bar a.alt { background:#E5E8EB; color:#191F28; }
+  input#q { width:100%; padding:12px; border:1px solid #D1D6DB; border-radius:10px; font-size:15px; margin-bottom:12px; }
   .summary { display:flex; gap:8px; margin-bottom:12px; }
   .kpi { flex:1; background:#fff; border-radius:12px; padding:12px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .kpi b { display:block; font-size:17px; } .kpi span { color:#6b7280; font-size:12px; }
+  .kpi b { display:block; font-size:17px; } .kpi span { color:#6B7684; font-size:12px; }
   .twrap { background:#fff; border-radius:12px; overflow-x:auto; box-shadow:0 1px 3px rgba(0,0,0,.08); }
   table { width:100%; border-collapse:collapse; font-size:14px; min-width:480px; }
-  th,td { border-bottom:1px solid #eef2f7; padding:10px 8px; text-align:center !important; vertical-align:middle; white-space:nowrap; }
-  th { background:#f8fafc; color:#374151; }
+  th,td { border-bottom:1px solid #F2F4F6; padding:10px 8px; text-align:center !important; vertical-align:middle; white-space:nowrap; }
+  th { background:#F9FAFB; color:#333D4B; }
   td.num,th.num { text-align:center !important; }
   td.name { white-space:normal; min-width:150px; font-weight:600; }
-  tr.clickable { cursor:pointer; } tr.clickable:hover td { background:#f9fafb; }
-  .chill { color:#2563eb; font-weight:700; } .frozen { color:#0891b2; font-weight:700; }
+  tr.clickable { cursor:pointer; } tr.clickable:hover td { background:#F9FAFB; }
+  .chill { color:#3182F6; font-weight:700; } .frozen { color:#0891b2; font-weight:700; }
   .storage-state { display:inline-flex; align-items:center; justify-content:center; min-width:58px; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:800; }
-  .storage-state--chilled { background:#dbeafe; color:#1d4ed8; }
+  .storage-state--chilled { background:#dbeafe; color:#1B64DA; }
   .storage-state--frozen { background:#cffafe; color:#0e7490; }
   .storage-state--unknown { background:#fef3c7; color:#92400e; }
-  .muted { color:#6b7280; font-size:14px; padding:10px; }
-  .back { margin:4px 0 10px; display:inline-block; color:#2563eb; cursor:pointer; font-weight:700; }
-  .in { color:#166534; font-weight:700; } .out { color:#b91c1c; font-weight:700; }
+  .muted { color:#6B7684; font-size:14px; padding:10px; }
+  .back { margin:4px 0 10px; display:inline-block; color:#3182F6; cursor:pointer; font-weight:700; }
+  .in { color:#166534; font-weight:700; } .out { color:#F04452; font-weight:700; }
   .move-state { display:inline-flex; align-items:center; justify-content:center; min-width:74px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:800; }
   .move-state--in { background:#dcfce7; color:#166534; }
-  .move-state--out { background:#fee2e2; color:#b91c1c; }
+  .move-state--out { background:#fee2e2; color:#F04452; }
   .move-state--warning { background:#fef3c7; color:#a16207; }
-  .move-state--expired { background:#fee2e2; color:#991b1b; }
+  .move-state--expired { background:#fee2e2; color:#D22030; }
   .move-state--adjust { background:#e0f2fe; color:#075985; }
   .prodhead { font-size:18px; font-weight:800; margin:4px 0 10px; }
   .act { display:flex; gap:8px; margin:0 0 12px; }
   .act button { flex:1; padding:12px; border:none; border-radius:10px; font-weight:800; font-size:15px; cursor:pointer; }
-  .act .b-out { background:#fee2e2; color:#b91c1c; } .act .b-adj { background:#e0f2fe; color:#075985; }
+  .act .b-out { background:#fee2e2; color:#F04452; } .act .b-adj { background:#e0f2fe; color:#075985; }
   .actform { background:#fff; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .actform label { font-size:12px; color:#6b7280; display:block; margin-top:8px; }
-  .actform input { width:100%; padding:10px; border:1px solid #d1d5db; border-radius:8px; font-size:15px; margin-top:4px; }
-  .actform .save { width:100%; margin-top:12px; padding:12px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-weight:800; cursor:pointer; }
+  .actform label { font-size:12px; color:#6B7684; display:block; margin-top:8px; }
+  .actform input { width:100%; padding:10px; border:1px solid #D1D6DB; border-radius:8px; font-size:15px; margin-top:4px; }
+  .actform .save { width:100%; margin-top:12px; padding:12px; border:none; border-radius:10px; background:var(--pk,#E5536B); color:#fff; font-weight:800; cursor:pointer; }
   .actform .amsg { font-size:13px; margin-top:8px; }
   .stock-tools { display:flex; gap:8px; margin:0 0 12px; }
   .stock-tools button { flex:1; min-height:46px; border:0; border-radius:10px; font-size:15px; font-weight:800; cursor:pointer; }
-  .stock-tools .register { background:#c51624; color:#fff; }
-  .stock-tools .camera { background:#e5e7eb; color:#6b7280; cursor:not-allowed; }
+  .stock-tools .register { background:#E5536B; color:#fff; }
+  .stock-tools .camera { background:#E5E8EB; color:#6B7684; cursor:not-allowed; }
   .stock-modal { position:fixed; inset:0; z-index:100000; display:none; align-items:flex-start; justify-content:center; overflow:auto; padding:16px; background:rgba(0,0,0,.5); }
   .stock-modal.open { display:flex; }
   .stock-modal-box { width:100%; max-width:480px; margin-top:28px; padding:18px; border-radius:16px; background:#fff; }
   .stock-modal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .stock-modal-head b { font-size:18px; }
-  .stock-modal-head button { min-height:38px; padding:6px 12px; border:0; border-radius:8px; background:#e5e7eb; font-weight:700; cursor:pointer; }
+  .stock-modal-head button { min-height:38px; padding:6px 12px; border:0; border-radius:8px; background:#E5E8EB; font-weight:700; cursor:pointer; }
   .stock-form { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .stock-form .full { grid-column:1/-1; }
-  .stock-form label { display:block; color:#6b7280; font-size:12px; font-weight:700; }
-  .stock-form input,.stock-form select { width:100%; min-height:44px; margin-top:4px; padding:9px 10px; border:1px solid #d1d5db; border-radius:8px; font-size:15px; }
-  .stock-register-save { width:100%; min-height:48px; margin-top:12px; border:0; border-radius:10px; background:#c51624; color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
+  .stock-form label { display:block; color:#6B7684; font-size:12px; font-weight:700; }
+  .stock-form input,.stock-form select { width:100%; min-height:44px; margin-top:4px; padding:9px 10px; border:1px solid #D1D6DB; border-radius:8px; font-size:15px; }
+  .stock-register-save { width:100%; min-height:48px; margin-top:12px; border:0; border-radius:10px; background:#E5536B; color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
   .stock-register-msg { min-height:20px; margin-top:8px; font-size:13px; }
   .stock-name-preview { grid-column:1/-1; min-height:48px; padding:10px 12px; border:1px solid #bfdbfe; border-radius:10px; background:#eff6ff; color:#1e3a8a; font-size:13px; line-height:1.5; }
-  .stock-name-preview.review-range { border-color:#9ca3af; background:#eef0f2; color:#374151; box-shadow:inset 4px 0 0 #6b7280; }
+  .stock-name-preview.review-range { border-color:#8B95A1; background:#F2F4F6; color:#333D4B; box-shadow:inset 4px 0 0 #6B7684; }
   .stock-name-preview b { font-size:15px; }
-  .stock-name-preview .converted { display:inline-flex; margin-left:6px; padding:2px 7px; border-radius:999px; background:#dbeafe; color:#1d4ed8; font-size:11px; font-weight:800; }
-  .stock-name-preview .needs-review { display:inline-flex; margin-left:6px; padding:2px 7px; border-radius:999px; background:#d1d5db; color:#374151; font-size:11px; font-weight:800; }
+  .stock-name-preview .converted { display:inline-flex; margin-left:6px; padding:2px 7px; border-radius:999px; background:#dbeafe; color:#1B64DA; font-size:11px; font-weight:800; }
+  .stock-name-preview .needs-review { display:inline-flex; margin-left:6px; padding:2px 7px; border-radius:999px; background:#D1D6DB; color:#333D4B; font-size:11px; font-weight:800; }
   .stock-name-preview .needs-review.high-risk { background:#ffedd5; color:#9a3412; }
   .stock-name-preview .learned { display:inline-flex; margin-left:6px; padding:2px 7px; border-radius:999px; background:#dcfce7; color:#166534; font-size:11px; font-weight:800; }
-  .stock-learning-confirm { width:100%; min-height:42px; margin-top:9px; border:0; border-radius:9px; background:#1d4ed8; color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
+  .stock-learning-confirm { width:100%; min-height:42px; margin-top:9px; border:0; border-radius:9px; background:var(--pk,#E5536B); color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
   .stock-learning-confirm:disabled { background:#94a3b8; cursor:wait; }
   tr.stock-review-row td { background:#f1f3f5; }
-  .stock-review-badge { display:inline-flex; margin-left:6px; padding:2px 6px; border-radius:999px; background:#d1d5db; color:#374151; font-size:10px; font-weight:800; }
+  .stock-review-badge { display:inline-flex; margin-left:6px; padding:2px 6px; border-radius:999px; background:#D1D6DB; color:#333D4B; font-size:10px; font-weight:800; }
   /* ===== 거래명세서 기준 일괄(최대 20개) 등록 ===== */
   .stock-mode-tabs { display:flex; gap:8px; margin-bottom:12px; }
-  .stock-mode-tabs label { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:10px; border:1px solid #d1d5db; border-radius:10px; font-size:13px; font-weight:700; color:#374151; cursor:pointer; background:#fff; text-align:center; }
-  .stock-mode-tabs label.active { border-color:#c51624; background:#fef2f2; color:#c51624; }
+  .stock-mode-tabs label { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:10px; border:1px solid #D1D6DB; border-radius:10px; font-size:13px; font-weight:700; color:#333D4B; cursor:pointer; background:#fff; text-align:center; }
+  .stock-mode-tabs label.active { border-color:#E5536B; background:#fef2f2; color:#E5536B; }
   .stock-modal-box.batch-wide { max-width:1060px; }
   .batch-paste { margin-bottom:10px; }
-  .batch-paste label { display:block; font-size:12px; color:#6b7280; font-weight:700; }
-  .batch-paste textarea { width:100%; min-height:60px; margin-top:4px; padding:9px 10px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; resize:vertical; }
-  .batch-paste .mini { margin-top:6px; padding:8px 12px; border:0; border-radius:8px; background:#e5e7eb; font-weight:700; cursor:pointer; font-size:13px; }
+  .batch-paste label { display:block; font-size:12px; color:#6B7684; font-weight:700; }
+  .batch-paste textarea { width:100%; min-height:60px; margin-top:4px; padding:9px 10px; border:1px solid #D1D6DB; border-radius:8px; font-size:14px; resize:vertical; }
+  .batch-paste .mini { margin-top:6px; padding:8px 12px; border:0; border-radius:8px; background:#E5E8EB; font-weight:700; cursor:pointer; font-size:13px; }
   .batch-common { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
-  .batch-common label { font-size:12px; color:#6b7280; font-weight:700; }
-  .batch-common select,.batch-common input { width:100%; min-height:40px; margin-top:4px; padding:7px 9px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; }
+  .batch-common label { font-size:12px; color:#6B7684; font-weight:700; }
+  .batch-common select,.batch-common input { width:100%; min-height:40px; margin-top:4px; padding:7px 9px; border:1px solid #D1D6DB; border-radius:8px; font-size:14px; }
   .batch-controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-  .batch-controls button { flex:1; min-width:110px; min-height:40px; border:0; border-radius:9px; font-weight:700; font-size:13px; cursor:pointer; background:#eef2f7; color:#374151; }
-  .batch-header-row { display:grid; grid-template-columns:26px 1.5fr 1.5fr .8fr .9fr 36px; gap:6px; font-size:11px; color:#6b7280; font-weight:700; padding:0 10px 4px; }
+  .batch-controls button { flex:1; min-width:110px; min-height:40px; border:0; border-radius:9px; font-weight:700; font-size:13px; cursor:pointer; background:#F2F4F6; color:#333D4B; }
+  .batch-header-row { display:grid; grid-template-columns:26px 1.5fr 1.5fr .8fr .9fr 36px; gap:6px; font-size:11px; color:#6B7684; font-weight:700; padding:0 10px 4px; }
   .batch-rows { display:flex; flex-direction:column; gap:8px; max-height:44vh; overflow:auto; margin-bottom:12px; }
-  .brow { border:1px solid #e5e7eb; border-radius:10px; padding:10px; background:#fff; }
+  .brow { border:1px solid #E5E8EB; border-radius:10px; padding:10px; background:#fff; }
   .brow.err { border-color:#fca5a5; background:#fef2f2; }
   .brow-grid { display:grid; grid-template-columns:26px 1.5fr 1.5fr .8fr .9fr 36px; gap:6px; align-items:end; }
   .brow-grid .col { min-width:0; }
-  .brow-grid input,.brow-grid select { width:100%; min-height:40px; padding:6px 7px; border:1px solid #d1d5db; border-radius:7px; font-size:13px; }
-  .brow .no { color:#9ca3af; font-weight:800; text-align:center; font-size:12px; align-self:center; }
-  .brow .del { border:0; background:#fee2e2; color:#b91c1c; border-radius:7px; min-height:40px; font-weight:800; cursor:pointer; }
+  .brow-grid input,.brow-grid select { width:100%; min-height:40px; padding:6px 7px; border:1px solid #D1D6DB; border-radius:7px; font-size:13px; }
+  .brow .no { color:#8B95A1; font-weight:800; text-align:center; font-size:12px; align-self:center; }
+  .brow .del { border:0; background:#fee2e2; color:#F04452; border-radius:7px; min-height:40px; font-weight:800; cursor:pointer; }
   .brow .lbl { display:none; }
-  .brow-foot { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap; font-size:12px; color:#6b7280; }
+  .brow-foot { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap; font-size:12px; color:#6B7684; }
   .brow-foot .fld { display:flex; align-items:center; gap:5px; }
-  .brow-foot input { min-height:36px; padding:5px 8px; border:1px solid #d1d5db; border-radius:7px; font-size:13px; }
-  .brow-foot .amt { font-weight:800; color:#111827; }
+  .brow-foot input { min-height:36px; padding:5px 8px; border:1px solid #D1D6DB; border-radius:7px; font-size:13px; }
+  .brow-foot .amt { font-weight:800; color:#191F28; }
   .bstat { font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; }
-  .bstat.ok { background:#dcfce7; color:#166534; } .bstat.auto { background:#dbeafe; color:#1d4ed8; }
-  .bstat.sug { background:#fef3c7; color:#92400e; } .bstat.unres { background:#fee2e2; color:#b91c1c; } .bstat.empty { background:#f1f5f9; color:#94a3b8; }
-  .brow .confirm { border:0; background:#1d4ed8; color:#fff; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:800; cursor:pointer; }
-  .brow .rowerr { color:#b91c1c; font-size:12px; font-weight:700; width:100%; }
+  .bstat.ok { background:#dcfce7; color:#166534; } .bstat.auto { background:#dbeafe; color:#1B64DA; }
+  .bstat.sug { background:#fef3c7; color:#92400e; } .bstat.unres { background:#fee2e2; color:#F04452; } .bstat.empty { background:#F2F4F6; color:#94a3b8; }
+  .brow .confirm { border:0; background:var(--pk,#E5536B); color:#fff; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:800; cursor:pointer; }
+  .brow .rowerr { color:#F04452; font-size:12px; font-weight:700; width:100%; }
   .batch-summary { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:12px; }
-  .batch-summary .cell { background:#f8fafc; border-radius:10px; padding:10px; text-align:center; }
-  .batch-summary .cell b { display:block; font-size:16px; } .batch-summary .cell span { font-size:11px; color:#6b7280; }
-  .batch-summary .cell.warn b { color:#b91c1c; }
+  .batch-summary .cell { background:#F9FAFB; border-radius:10px; padding:10px; text-align:center; }
+  .batch-summary .cell b { display:block; font-size:16px; } .batch-summary .cell span { font-size:11px; color:#6B7684; }
+  .batch-summary .cell.warn b { color:#F04452; }
   .batch-footer { display:flex; gap:8px; }
   .batch-footer button { flex:1; min-height:48px; border:0; border-radius:10px; font-weight:800; font-size:15px; cursor:pointer; }
-  .batch-footer .cancel { background:#e5e7eb; color:#374151; } .batch-footer .save { background:#c51624; color:#fff; }
+  .batch-footer .cancel { background:#E5E8EB; color:#333D4B; } .batch-footer .save { background:#E5536B; color:#fff; }
   .batch-footer .save:disabled { background:#e5a1a7; cursor:not-allowed; }
   @media(max-width:640px){
     .batch-common { grid-template-columns:repeat(2,1fr); }
@@ -122,11 +122,12 @@
     .brow-grid { grid-template-columns:1fr 1fr; gap:8px; }
     .brow-grid .no { grid-column:1/-1; text-align:left; }
     .brow-grid .col-name,.brow-grid .col-std { grid-column:1/-1; }
-    .brow .lbl { display:block; font-size:11px; color:#6b7280; font-weight:700; margin-bottom:2px; }
+    .brow .lbl { display:block; font-size:11px; color:#6B7684; font-weight:700; margin-bottom:2px; }
     .brow .del { grid-column:1/-1; }
     .batch-summary { grid-template-columns:repeat(2,1fr); }
   }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
 <script src="header.js?v=20260728-data-loader-2"></script>
@@ -220,8 +221,8 @@
       <div class="kpi"><b id="d-cnt">-</b><span>입출고 건수</span></div>
     </div>
     <div class="act">
-      <button class="b-out" id="btn-out">➖ 판매 출고</button>
-      <button class="b-adj" id="btn-adj">🧮 재고 실사(조정)</button>
+      <button class="b-out" id="btn-out">판매 출고</button>
+      <button class="b-adj" id="btn-adj">재고 실사(조정)</button>
     </div>
     <div class="actform" id="actform" style="display:none"></div>
     <div class="twrap">
@@ -235,7 +236,7 @@
 window.__MEATOS_DETAIL_LOAD_GUARD = setTimeout(function () {
   var target = document.getElementById("tb");
   if (target && /불러오는 중/.test(target.textContent || "")) {
-    target.innerHTML = "<tr><td colspan='9' class='muted'>데이터 연결이 지연되고 있습니다.<br><button type='button' onclick='location.reload()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700'>페이지 새로고침</button></td></tr>";
+    target.innerHTML = "<tr><td colspan='9' class='muted'>데이터 연결이 지연되고 있습니다.<br><button type='button' onclick='location.reload()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:var(--pk,#E5536B);color:#fff;font-weight:700'>페이지 새로고침</button></td></tr>";
   }
 }, 10000);
 </script>
@@ -264,10 +265,10 @@ const kg = (v) => (Math.round((Number(v)||0)*100)/100).toLocaleString("ko-KR");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m]));
 function dLeft(exp){ const d=new Date(exp+"T00:00:00"); if(isNaN(d)) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
 function expiryCell(exp){
-  if(!exp) return "<span style='color:#9ca3af'>-</span>";
+  if(!exp) return "<span style='color:#8B95A1'>-</span>";
   const n=dLeft(exp); if(n===null) return esc(exp);
   let bg,txt,label;
-  if(n<0){ bg="#fee2e2";txt="#b91c1c";label="만료 "+(-n)+"일"; }
+  if(n<0){ bg="#fee2e2";txt="#F04452";label="만료 "+(-n)+"일"; }
   else if(n<=1){ bg="#ffedd5";txt="#c2410c";label="D-"+n; }
   else if(n<=3){ bg="#fef9c3";txt="#a16207";label="D-"+n; }
   else { bg="#dcfce7";txt="#166534";label="D-"+n; }
@@ -289,26 +290,26 @@ function movementStatus(m) {
 // 품질이력(이력번호) → 축산물통합이력정보 조회 (앱 내 패널로 표시)
 const TRACE_FN = "https://pkrsiqjzllyiafwpskll.functions.supabase.co/trace-lookup";
 function _ymd(s){ s=String(s||""); return /^\d{8}$/.test(s) ? s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8) : s; }
-function _trow(label,val){ return val ? "<div style='display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9'><span style='color:#6b7280'>"+label+"</span><b style='text-align:right'>"+esc(val)+"</b></div>" : ""; }
+function _trow(label,val){ return val ? "<div style='display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F2F4F6'><span style='color:#6B7684'>"+label+"</span><b style='text-align:right'>"+esc(val)+"</b></div>" : ""; }
 function _species(s){ return String(s||"").replace("PIG","돼지").replace("CATTLE","소").replace("|LOT_NO"," 묶음").replace("|PIG_NO"," 이력").replace("|CATTLE_NO"," 개체"); }
 function _importBody(t,i){
-  const warn=(i.salePrhibt==="Y"||i.recallTarget==="Y")?"<div style='background:#fee2e2;color:#b91c1c;border-radius:10px;padding:10px;font-weight:800;margin-bottom:8px'>⚠️ 판매금지·회수대상 이력입니다. 판매 전 확인하세요."+(i.recallContent?"<div style='font-weight:600;font-size:13px;margin-top:4px'>"+esc(i.recallContent)+"</div>":"")+"</div>":"";
+  const warn=(i.salePrhibt==="Y"||i.recallTarget==="Y")?"<div style='background:#fee2e2;color:#F04452;border-radius:10px;padding:10px;font-weight:800;margin-bottom:8px'>⚠️ 판매금지·회수대상 이력입니다. 판매 전 확인하세요."+(i.recallContent?"<div style='font-weight:600;font-size:13px;margin-top:4px'>"+esc(i.recallContent)+"</div>":"")+"</div>":"";
   return "<div style='font-size:15px;font-weight:800;margin-bottom:2px'>이력번호 "+esc(t)+"</div>"+
-    "<div style='display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:8px'>🌍 수입 축산물</div>"+warn+
+    "<div style='display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:8px'>수입 축산물</div>"+warn+
     _trow("품목", i.itemNm)+_trow("부위", i.partNm)+
-    _trow("🌍 원산지", i.nationNm)+
-    _trow("🔪 도축장", i.butcheryPlaceNm)+_trow("도축기간", i.butcheryYmd)+
-    _trow("🏭 가공장", i.processPlaceNm)+_trow("가공기간", i.processYmd)+
+    _trow("원산지", i.nationNm)+
+    _trow("도축장", i.butcheryPlaceNm)+_trow("도축기간", i.butcheryYmd)+
+    _trow("가공장", i.processPlaceNm)+_trow("가공기간", i.processYmd)+
     _trow("수출업체", i.exporterNm)+_trow("수입업체", i.importerNm)+
     _trow("B/L 번호", i.blNo)+_trow("소비기한", i.consumeYmd)+
-    "<div style='margin-top:10px'><a href='https://www.meatwatch.go.kr' target='_blank' style='color:#2563eb;font-size:13px'>MEATWATCH 공식 조회 ›</a></div>";
+    "<div style='margin-top:10px'><a href='https://www.meatwatch.go.kr' target='_blank' style='color:#3182F6;font-size:13px'>MEATWATCH 공식 조회 ›</a></div>";
 }
 function _traceModal(){
   let m=document.getElementById("trace-modal");
   if(!m){
     m=document.createElement("div"); m.id="trace-modal";
     m.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px";
-    m.innerHTML="<div style='background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:16px'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b style='font-size:17px'>🔎 축산물 이력정보</b><span style='display:flex;gap:6px'><button id='trace-print' onclick='_printTrace()' style='border:none;background:#2563eb;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700'>🖨️ 출력</button><button id='trace-close' style='border:none;background:#e5e7eb;border-radius:8px;padding:6px 12px;font-weight:700'>닫기</button></span></div><div id='trace-body'></div></div>";
+    m.innerHTML="<div style='background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:16px'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'><b style='font-size:17px'>축산물 이력정보</b><span style='display:flex;gap:6px'><button id='trace-print' onclick='_printTrace()' style='border:none;background:var(--pk,#E5536B);color:#fff;border-radius:8px;padding:6px 12px;font-weight:700'>출력</button><button id='trace-close' style='border:none;background:#E5E8EB;border-radius:8px;padding:6px 12px;font-weight:700'>닫기</button></span></div><div id='trace-body'></div></div>";
     document.body.appendChild(m);
     m.addEventListener("click",function(e){ if(e.target===m) m.style.display="none"; });
     m.querySelector("#trace-close").addEventListener("click",function(){ m.style.display="none"; });
@@ -356,25 +357,25 @@ function _printDoc(i){
     "<div class='flow'><span class='st'>사육</span><span class='ar'>›</span><span class='st'>도축</span><span class='ar'>›</span><span class='st'>가공</span><span class='ar'>›</span><span class='st cur'>판매</span></div>";
   }
   return "<style>"+
-    "#trace-print-area{font-family:system-ui,'Malgun Gothic',sans-serif;color:#111827}"+
-    "#trace-print-area .thead{display:flex;justify-content:space-between;font-size:11px;color:#6b7280;margin-bottom:14px}"+
-    "#trace-print-area .tbox{display:flex;align-items:center;gap:16px;border:1px solid #cbd5e1;border-radius:6px;padding:14px 18px;margin-bottom:18px}"+
-    "#trace-print-area .tbox .tl{color:#2563eb;font-weight:800;font-size:15px}"+
-    "#trace-print-area .tbox .tn{border:2px solid #2563eb;border-radius:6px;padding:8px 22px;font-size:20px;font-weight:800;letter-spacing:1px}"+
+    "#trace-print-area{font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:#191F28}"+
+    "#trace-print-area .thead{display:flex;justify-content:space-between;font-size:11px;color:#6B7684;margin-bottom:14px}"+
+    "#trace-print-area .tbox{display:flex;align-items:center;gap:16px;border:1px solid #D1D6DB;border-radius:6px;padding:14px 18px;margin-bottom:18px}"+
+    "#trace-print-area .tbox .tl{color:#3182F6;font-weight:800;font-size:15px}"+
+    "#trace-print-area .tbox .tn{border:2px solid #3182F6;border-radius:6px;padding:8px 22px;font-size:20px;font-weight:800;letter-spacing:1px}"+
     "#trace-print-area .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}"+
-    "#trace-print-area .brand .bt{font-size:19px;font-weight:900;color:#1f2937}"+
-    "#trace-print-area .brand .bsep{width:1px;height:22px;background:#d1d5db}"+
-    "#trace-print-area .brand .bsub{font-size:16px;font-weight:700;color:#374151}"+
+    "#trace-print-area .brand .bt{font-size:19px;font-weight:900;color:#333D4B}"+
+    "#trace-print-area .brand .bsep{width:1px;height:22px;background:#D1D6DB}"+
+    "#trace-print-area .brand .bsub{font-size:16px;font-weight:700;color:#333D4B}"+
     "#trace-print-area .sc{font-size:14px;font-weight:800;border-bottom:2px solid #16a34a;padding-bottom:5px;margin:16px 0 0}"+
     "#trace-print-area .sc em{font-size:11px;color:#ea580c;font-weight:600;font-style:normal;margin-left:6px}"+
     "#trace-print-area table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}"+
-    "#trace-print-area th,#trace-print-area td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:middle}"+
-    "#trace-print-area th{background:#f8fafc;color:#374151;font-weight:700;white-space:nowrap;width:120px}"+
-    "#trace-print-area .note{color:#dc2626;font-size:11px;text-align:center;margin-top:18px}"+
+    "#trace-print-area th,#trace-print-area td{border:1px solid #E5E8EB;padding:8px 10px;text-align:left;vertical-align:middle}"+
+    "#trace-print-area th{background:#F9FAFB;color:#333D4B;font-weight:700;white-space:nowrap;width:120px}"+
+    "#trace-print-area .note{color:#F04452;font-size:11px;text-align:center;margin-top:18px}"+
     "#trace-print-area .flow{display:flex;align-items:center;justify-content:center;gap:6px;padding:22px 0}"+
-    "#trace-print-area .flow .st{width:74px;height:74px;border-radius:50%;border:2px solid #cbd5e1;color:#6b7280;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}"+
-    "#trace-print-area .flow .st.cur{background:#16a34a;border-color:#16a34a;color:#fff}"+
-    "#trace-print-area .flow .ar{color:#9ca3af;font-size:22px;font-weight:800}"+
+    "#trace-print-area .flow .st{width:74px;height:74px;border-radius:50%;border:2px solid #D1D6DB;color:#6B7684;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}"+
+    "#trace-print-area .flow .st.cur{background:var(--pk,#E5536B);border-color:#16a34a;color:#fff}"+
+    "#trace-print-area .flow .ar{color:#8B95A1;font-size:22px;font-weight:800}"+
     "</style><div class='doc'>"+inner+"</div>";
 }
 function _printTrace(){
@@ -392,28 +393,28 @@ function _printTrace(){
 async function openTrace(no){
   const t=String(no||"").trim(); if(!t) return; _curTraceNo=t;
   const m=_traceModal(), body=m.querySelector("#trace-body");
-  body.innerHTML="<div style='color:#6b7280;padding:20px;text-align:center'>이력번호 "+esc(t)+"<br>조회 중...</div>";
+  body.innerHTML="<div style='color:#6B7684;padding:20px;text-align:center'>이력번호 "+esc(t)+"<br>조회 중...</div>";
   m.style.display="flex";
   try{
     const r=await fetch(TRACE_FN+"?traceNo="+encodeURIComponent(t),{headers:H,signal:AbortSignal.timeout(30000)});
     const b=await r.json(), i=b.info||{}; _curTraceInfo=i;
     if((b.source||i.source)==="import"){ body.innerHTML=_importBody(t,i); return; }
     if(!b.ok){
-      body.innerHTML="<div style='padding:6px 2px'>이 번호의 <b>국내</b> 축산물 이력정보가 없습니다.<div style='color:#6b7280;font-size:13px;margin-top:4px'>수입육이면 아래에서 조회하세요.</div></div>"+
-        "<div style='margin-top:12px;display:flex;gap:8px'><a href='http://www.meatwatch.go.kr/cs/dst/bdi/selectDistbHistInfoDetailAjaxPopup.do?searchWrd2="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700'>🌍 수입 이력</a><a href='https://www.mtrace.go.kr/search.do?mtraceNo="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#e5e7eb;color:#111827;text-decoration:none;font-weight:700'>🇰🇷 국내 이력제</a></div>";
+      body.innerHTML="<div style='padding:6px 2px'>이 번호의 <b>국내</b> 축산물 이력정보가 없습니다.<div style='color:#6B7684;font-size:13px;margin-top:4px'>수입육이면 아래에서 조회하세요.</div></div>"+
+        "<div style='margin-top:12px;display:flex;gap:8px'><a href='http://www.meatwatch.go.kr/cs/dst/bdi/selectDistbHistInfoDetailAjaxPopup.do?searchWrd2="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:var(--pk,#E5536B);color:#fff;text-decoration:none;font-weight:700'>수입 이력</a><a href='https://www.mtrace.go.kr/search.do?mtraceNo="+encodeURIComponent(t)+"' target='_blank' rel='noopener' style='flex:1;text-align:center;padding:12px;border-radius:10px;background:#E5E8EB;color:#191F28;text-decoration:none;font-weight:700'>🇰🇷 국내 이력제</a></div>";
       return;
     }
     body.innerHTML=
       "<div style='font-size:15px;font-weight:800;margin-bottom:6px'>이력번호 "+esc(t)+"</div>"+
       _trow("구분", i.kind)+_trow("축종", _species(i.species))+
-      _trow("🔪 도축장", i.butcheryPlaceNm)+_trow("도축장 주소", i.butcheryPlaceAddr)+
+      _trow("도축장", i.butcheryPlaceNm)+_trow("도축장 주소", i.butcheryPlaceAddr)+
       _trow("도축일자", _ymd(i.butcheryYmd))+_trow("도축검사", i.butcheryResult==="Y"?"합격":i.butcheryResult)+
       _trow("등급", i.grade)+_trow("근내지방도", i.insfat)+
-      _trow("🏠 농장주소", i.farmAddr)+_trow("사육자", i.farmerNm)+
+      _trow("농장주소", i.farmAddr)+_trow("사육자", i.farmerNm)+
       _trow("포장처리업소", i.processPlaceNm)+_trow("수입국", i.nationNm)+
-      "<div style='margin-top:10px'><a href='https://www.mtrace.go.kr/hstryinq/hstryInqPig.do' target='_blank' style='color:#2563eb;font-size:13px'>공식 축산물이력제에서 자세히 보기 ›</a></div>";
+      "<div style='margin-top:10px'><a href='https://www.mtrace.go.kr/hstryinq/hstryInqPig.do' target='_blank' style='color:#3182F6;font-size:13px'>공식 축산물이력제에서 자세히 보기 ›</a></div>";
   }catch(e){
-    body.innerHTML="<div style='padding:10px;color:#b91c1c'>조회 실패: "+esc(e.name==="TimeoutError"?"시간 초과":e.message)+"</div>";
+    body.innerHTML="<div style='padding:10px;color:#F04452'>조회 실패: "+esc(e.name==="TimeoutError"?"시간 초과":e.message)+"</div>";
   }
 }
 document.addEventListener("click", function(e){ const a=e.target.closest && e.target.closest(".tracelink"); if(a){ e.preventDefault(); openTrace(a.dataset.no); } });
@@ -531,7 +532,7 @@ async function load() {
       showDetail(requestedKey, { historyMode: "none" });
     }
   } catch (e) {
-    document.getElementById("tb").innerHTML = "<tr><td colspan='9' class='muted'>불러오기 실패: " + esc(e.message) + "<br><button type='button' onclick='load()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700'>다시 시도</button></td></tr>";
+    document.getElementById("tb").innerHTML = "<tr><td colspan='9' class='muted'>불러오기 실패: " + esc(e.message) + "<br><button type='button' onclick='load()' style='margin-top:10px;padding:9px 14px;border:0;border-radius:9px;background:var(--pk,#E5536B);color:#fff;font-weight:700'>다시 시도</button></td></tr>";
   }
 }
 
@@ -754,7 +755,7 @@ document.getElementById("stock-name-preview").addEventListener("click",async(eve
   if(!resolved?.suggestion?.candidateFound)return;
   button.disabled=true;
   button.textContent="학습 저장 중…";
-  stockRegisterMsg.style.color="#6b7280";
+  stockRegisterMsg.style.color="#6B7684";
   stockRegisterMsg.textContent="공급처 확정 학습을 저장하고 있습니다.";
   const learning=await PRODUCT_NAMES.learnCorrection({
     restUrl:REST,
@@ -771,7 +772,7 @@ document.getElementById("stock-name-preview").addEventListener("click",async(eve
     productCode:resolved.suggestion.productCode
   });
   if(!learning.remotePersisted){
-    stockRegisterMsg.style.color="#b91c1c";
+    stockRegisterMsg.style.color="#F04452";
     stockRegisterMsg.textContent="운영 학습 저장에 실패했습니다. 재고는 아직 저장하지 않았습니다.";
     await renderStockNamePreview();
     return;
@@ -787,7 +788,7 @@ function closeStockRegister(){
   stockRegisterOpen.focus();
 }
 function openStockRegister(){
-  stockRegisterMsg.style.color=WORKSPACE.isBusiness?"#6b7280":"#9a3412";
+  stockRegisterMsg.style.color=WORKSPACE.isBusiness?"#6B7684":"#9a3412";
   stockRegisterMsg.textContent=WORKSPACE.isBusiness?"":"게스트는 자동치환을 체험할 수 있으며 실제 저장은 기업 로그인 후 가능합니다.";
   stockRegisterModal.classList.add("open");
   stockRegisterModal.setAttribute("aria-hidden","false");
@@ -807,14 +808,14 @@ document.getElementById("stock-register-save").addEventListener("click",async()=
   const nameInput=document.getElementById("stock-name");
   const quantity=Number(document.getElementById("stock-quantity").value);
   const price=Number(document.getElementById("stock-price").value)||0;
-  if(!nameInput.value.trim()){ stockRegisterMsg.style.color="#b91c1c"; stockRegisterMsg.textContent="품목명을 입력하세요."; nameInput.focus(); return; }
-  if(!(quantity>0)){ stockRegisterMsg.style.color="#b91c1c"; stockRegisterMsg.textContent="중량을 입력하세요."; document.getElementById("stock-quantity").focus(); return; }
+  if(!nameInput.value.trim()){ stockRegisterMsg.style.color="#F04452"; stockRegisterMsg.textContent="품목명을 입력하세요."; nameInput.focus(); return; }
+  if(!(quantity>0)){ stockRegisterMsg.style.color="#F04452"; stockRegisterMsg.textContent="중량을 입력하세요."; document.getElementById("stock-quantity").focus(); return; }
   let resolvedName;
   try{ resolvedName=await resolveStockRegistrationName(); }
-  catch(error){ stockRegisterMsg.style.color="#b91c1c"; stockRegisterMsg.textContent="품목 자동치환을 확인하지 못했습니다. 다시 시도해주세요."; return; }
-  if(!resolvedName?.standardName){ stockRegisterMsg.style.color="#b91c1c"; stockRegisterMsg.textContent="정육 표준품목 후보를 확인해주세요."; return; }
+  catch(error){ stockRegisterMsg.style.color="#F04452"; stockRegisterMsg.textContent="품목 자동치환을 확인하지 못했습니다. 다시 시도해주세요."; return; }
+  if(!resolvedName?.standardName){ stockRegisterMsg.style.color="#F04452"; stockRegisterMsg.textContent="정육 표준품목 후보를 확인해주세요."; return; }
   if(resolvedName.suggestion.requiresConfirmation&&confirmedSuggestionKey!==suggestionConfirmationKey(resolvedName)){
-    stockRegisterMsg.style.color="#b91c1c";
+    stockRegisterMsg.style.color="#F04452";
     stockRegisterMsg.textContent="AI 추천 품목을 먼저 확인하고 학습해주세요.";
     return;
   }
@@ -829,7 +830,7 @@ document.getElementById("stock-register-save").addEventListener("click",async()=
     memo:"재고 직접등록"+(resolvedName.changed?" · AI확정 입력명: "+resolvedName.sourceName:"")
   };
   const saveButton=document.getElementById("stock-register-save");
-  saveButton.disabled=true; stockRegisterMsg.style.color="#6b7280"; stockRegisterMsg.textContent="등록 중…";
+  saveButton.disabled=true; stockRegisterMsg.style.color="#6B7684"; stockRegisterMsg.textContent="등록 중…";
   try{
     const response=await fetch(REST+"/inventory_movement",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
     if(!response.ok) throw new Error((await response.text()).slice(0,180)||"HTTP "+response.status);
@@ -840,7 +841,7 @@ document.getElementById("stock-register-save").addEventListener("click",async()=
     await load();
     setTimeout(closeStockRegister,650);
   }catch(error){
-    stockRegisterMsg.style.color="#b91c1c"; stockRegisterMsg.textContent="등록 실패: "+error.message;
+    stockRegisterMsg.style.color="#F04452"; stockRegisterMsg.textContent="등록 실패: "+error.message;
   }finally{ saveButton.disabled=false; }
 });
 // ===================== 거래명세서 기준 일괄(최대 20개) 재고등록 =====================
@@ -989,7 +990,7 @@ function updateBatchSummary(){
   const saveBtn=document.getElementById("batch-save");
   if(saveBtn) saveBtn.disabled=active.length===0;
 }
-function setBatchMsg(text,color){ const m=document.getElementById("batch-msg"); m.style.color=color||"#6b7280"; m.textContent=text; }
+function setBatchMsg(text,color){ const m=document.getElementById("batch-msg"); m.style.color=color||"#6B7684"; m.textContent=text; }
 function addBatchRow(){
   if(batchItems.length>=BATCH_MAX){ setBatchMsg("한 번에 최대 20개 상품까지 등록할 수 있습니다.","#b45309"); return; }
   batchItems.push(newBatchItem("")); renderBatch();
@@ -1003,12 +1004,12 @@ function fillBatchTo20(){
 function resetBatch(){
   batchItems=[]; for(let i=0;i<BATCH_DEFAULT_ROWS;i++) batchItems.push(newBatchItem(""));
   const pasteEl=document.getElementById("batch-paste"); if(pasteEl) pasteEl.value="";
-  renderBatch(); setBatchMsg("","#6b7280");
+  renderBatch(); setBatchMsg("","#6B7684");
 }
 function applyBatchPaste(){
   const text=document.getElementById("batch-paste").value||"";
   const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  if(!lines.length){ setBatchMsg("붙여넣을 상품명이 없습니다.","#b91c1c"); return; }
+  if(!lines.length){ setBatchMsg("붙여넣을 상품명이 없습니다.","#F04452"); return; }
   const over=lines.length>BATCH_MAX;
   const take=over?lines.slice(0,BATCH_MAX):lines;
   batchItems=take.map(n=>newBatchItem(n));
@@ -1023,7 +1024,7 @@ async function saveBatch(){
     return;
   }
   const active=batchActiveItems();
-  if(!active.length){ setBatchMsg("등록할 상품을 입력하세요.","#b91c1c"); return; }
+  if(!active.length){ setBatchMsg("등록할 상품을 입력하세요.","#F04452"); return; }
   for(const it of active){ if(!it.manualStd && !it.suggestion){ await resolveBatchSuggestion(it); } }
   active.forEach(it=>{ it.error=""; });
   const errors=[]; const lotMap=new Map();
@@ -1045,7 +1046,7 @@ async function saveBatch(){
   batchItems.forEach(it=>refreshBatchRow(it.rowId));
   updateBatchSummary();
   if(errors.length){
-    setBatchMsg("저장 중단 · "+errors.length+"개 행을 확인하세요. ("+errors.slice(0,3).join(" / ")+(errors.length>3?" …":"")+")","#b91c1c");
+    setBatchMsg("저장 중단 · "+errors.length+"개 행을 확인하세요. ("+errors.slice(0,3).join(" / ")+(errors.length>3?" …":"")+")","#F04452");
     const first=active.find(it=>it.error);
     if(first){ const el=document.getElementById("b-row-"+first.rowId); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"center"}); }
     return;
@@ -1065,7 +1066,7 @@ async function saveBatch(){
     };
   });
   const btn=document.getElementById("batch-save");
-  btn.disabled=true; setBatchMsg(rows.length+"개 상품을 등록 중…","#6b7280");
+  btn.disabled=true; setBatchMsg(rows.length+"개 상품을 등록 중…","#6B7684");
   try{
     const response=await fetch(REST+"/inventory_movement",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(rows)});
     if(!response.ok) throw new Error((await response.text()).slice(0,180)||("HTTP "+response.status));
@@ -1073,7 +1074,7 @@ async function saveBatch(){
     resetBatch();
     await load();
     setTimeout(closeStockRegister,700);
-  }catch(error){ setBatchMsg("등록 실패: "+error.message,"#b91c1c"); }
+  }catch(error){ setBatchMsg("등록 실패: "+error.message,"#F04452"); }
   finally{ btn.disabled=false; }
 }
 function setStockMode(mode){
@@ -1111,10 +1112,10 @@ function openAct(kind){
   const f = document.getElementById("actform");
   f.style.display = "block";
   f.innerHTML =
-    "<div style='font-weight:800;margin-bottom:6px'>" + (isAdj ? "🧮 재고 실사(조정)" : "➖ 판매 출고") + " · " + colorName(CURRENT.name) + "</div>" +
+    "<div style='font-weight:800;margin-bottom:6px'>" + (isAdj ? "재고 실사(조정)" : "판매 출고") + " · " + colorName(CURRENT.name) + "</div>" +
     (isAdj
-      ? "<div style='color:#6b7280;font-size:13px'>현재 재고 <b>" + kg(CURRENT.qty) + "kg</b>. 실제 남은 수량을 입력하면 차이만큼 자동 반영됩니다.</div><label>실제 남은 수량(kg)<input id='a-val' type='number' step='0.01' placeholder='" + kg(CURRENT.qty) + "'></label>"
-      : "<div style='color:#6b7280;font-size:13px'>현재 재고 <b>" + kg(CURRENT.qty) + "kg</b>. 판매/폐기 등으로 나간 수량을 입력하세요.</div><label>출고 수량(kg)<input id='a-val' type='number' step='0.01' placeholder='0'></label>") +
+      ? "<div style='color:#6B7684;font-size:13px'>현재 재고 <b>" + kg(CURRENT.qty) + "kg</b>. 실제 남은 수량을 입력하면 차이만큼 자동 반영됩니다.</div><label>실제 남은 수량(kg)<input id='a-val' type='number' step='0.01' placeholder='" + kg(CURRENT.qty) + "'></label>"
+      : "<div style='color:#6B7684;font-size:13px'>현재 재고 <b>" + kg(CURRENT.qty) + "kg</b>. 판매/폐기 등으로 나간 수량을 입력하세요.</div><label>출고 수량(kg)<input id='a-val' type='number' step='0.01' placeholder='0'></label>") +
     "<label>날짜<input id='a-date' type='date'></label>" +
     "<label>메모<input id='a-memo' type='text' placeholder='" + (isAdj ? "재고 실사" : "판매 출고") + "'></label>" +
     "<button class='save' id='a-save'>저장</button><div class='amsg' id='a-msg'></div>";
@@ -1125,7 +1126,7 @@ function openAct(kind){
 async function saveAct(kind){
   const msg = document.getElementById("a-msg");
   const val = Number(document.getElementById("a-val").value);
-  if (isNaN(val) || val < 0) { msg.style.color = "#b91c1c"; msg.textContent = "수량을 입력하세요."; return; }
+  if (isNaN(val) || val < 0) { msg.style.color = "#F04452"; msg.textContent = "수량을 입력하세요."; return; }
   const date = document.getElementById("a-date").value || todayStr();
   const memo = (document.getElementById("a-memo").value || "").trim() || (kind === "adj" ? "재고 실사" : "판매 출고");
   let type, qty;
@@ -1141,14 +1142,14 @@ async function saveAct(kind){
   const row = { tenant_id: TENANT_ID, company_id:TENANT_ID, store_id:STORE_ID, movement_type: type, raw_product_name: CURRENT.name, origin: CURRENT.origin,
     unit: CURRENT.unit || "kg", quantity: qty, unit_price: price, amount: Math.round(qty * (CURRENT.avg || 0)),
     movement_date: date, memo: memo };
-  msg.style.color = "#6b7280"; msg.textContent = "저장 중…";
+  msg.style.color = "#6B7684"; msg.textContent = "저장 중…";
   try {
     const r = await fetch(REST + "/inventory_movement", { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
     if (!r.ok) throw new Error(r.status + ": " + (await r.text()).slice(0, 150));
     msg.style.color = "#166534"; msg.textContent = "✓ 반영 완료";
     const key = CURRENT.key;
     await load(); showDetail(key, { historyMode: "replace" });
-  } catch (e) { msg.style.color = "#b91c1c"; msg.textContent = "실패: " + e.message; }
+  } catch (e) { msg.style.color = "#F04452"; msg.textContent = "실패: " + e.message; }
 }
 document.getElementById("btn-out").addEventListener("click", () => openAct("out"));
 document.getElementById("btn-adj").addEventListener("click", () => openAct("adj"));

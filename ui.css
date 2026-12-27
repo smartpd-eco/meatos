@@ -1,0 +1,204 @@
+/* 정육비서 공통 디자인 (2026-12, 토스·캐시노트 톤)
+   - 모든 화면이 같은 바탕·글꼴·카드·버튼·입력칸·표를 쓰도록 맞춘다.
+   - 기능(스크립트)은 건드리지 않고 보이는 모양만 바꾼다.
+   - 화면별 <style> 뒤에 읽히므로 같은 강도의 규칙은 이 파일이 이긴다. */
+
+:root{
+  --pk:#E5536B; --pk-dark:#C23A52; --pk-soft:#FFF1F3; --pk-line:#F8C7CF;
+  --ink:#191F28; --ink2:#333D4B; --ink3:#4E5968; --mute:#6B7684; --mute2:#8B95A1; --mute3:#B0B8C1;
+  --line:#E5E8EB; --line2:#F2F4F6; --bg:#F2F4F6; --card:#FFFFFF; --soft:#F9FAFB;
+  --blue:#3182F6; --blue-soft:#E8F3FF; --green:#15A04B; --green-soft:#E8F7EE; --red:#F04452; --red-soft:#FFEEF0; --orange:#F59E0B; --orange-soft:#FFF6E5;
+  --r-card:20px; --r-box:14px; --r-btn:14px; --r-input:12px;
+  /* header.js 에서 쓰던 이름도 같은 값으로 */
+  --brand-red:var(--pk); --brand-red-dark:var(--pk-dark); --brand-red-soft:var(--pk-soft); --brand-red-border:var(--pk-line);
+  --info-blue:var(--blue); --success-green:var(--green); --danger-red:var(--red);
+  --bg-page:var(--bg); --bg-card:#fff; --text-primary:var(--ink); --text-secondary:var(--ink3); --text-muted:var(--mute);
+  --border-default:var(--line); --divider:var(--line2);
+  --radius-sm:12px; --radius-md:14px; --radius-lg:20px; --radius-panel:20px;
+  --shadow-card:none; --shadow-hover:none;
+  /* 위생 화면 변수 */
+  --brand:var(--pk); --brand-soft:var(--pk-soft); --muted:var(--mute); --surface:#fff; --page:var(--bg);
+}
+
+/* ── 화면 전환: 메뉴를 옮겨도 같은 앱 안에서 이어지는 느낌 ── */
+@view-transition{ navigation:auto; }
+::view-transition-old(root),::view-transition-new(root){ animation-duration:.16s; animation-timing-function:ease-out; }
+.mt-header{ view-transition-name:mt-header; }
+.mt-tabbar{ view-transition-name:mt-tabbar; }
+
+/* ── 바탕·글꼴 ── */
+html{ background:var(--bg) !important; -webkit-text-size-adjust:100%; }
+html body{
+  background:var(--bg) !important; color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif !important;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em; word-break:keep-all;
+}
+html body :where(button,input,select,textarea){ font-family:inherit; letter-spacing:inherit; }
+html body ::selection{ background:var(--pk-soft); }
+
+/* 본문 폭: 휴대폰 16px 여백, PC는 가운데 한 줄(880px) */
+html body.mt-app-shell:not(.mt-dashboard-page){
+  padding-left:16px !important; padding-right:16px !important;
+}
+@media (min-width:900px){
+  html body.mt-app-shell:not(.mt-dashboard-page){
+    padding-left:max(24px,calc((100vw - 880px)/2)) !important;
+    padding-right:max(24px,calc((100vw - 880px)/2)) !important;
+  }
+}
+html body.mt-app-shell:not(.mt-dashboard-page) :where(main,.page,.wrap,.container){ max-width:none; }
+html body.mt-app-shell:not(.mt-dashboard-page) :is(main.page,.page){ width:100%; padding-left:0; padding-right:0; }
+
+/* ── 화면 제목 ── */
+html body.mt-app-shell :is(body,main,.page,.page-head,.htop,.pg-head,.hero > div,.hero) > h1,
+html body.mt-app-shell > h1{
+  font-size:24px !important; line-height:1.3 !important; font-weight:800 !important; letter-spacing:-.03em !important;
+  color:var(--ink) !important; margin:6px 0 6px !important;
+}
+html body.mt-app-shell :is(body,main,.page,.hero,.hero > div) > :is(.sub,p.sub,.pg-sub),
+html body.mt-app-shell h1 + :is(p,.sub,.muted){
+  font-size:14.5px !important; line-height:1.6 !important; color:var(--mute) !important; margin:0 0 16px !important;
+}
+@media (max-width:640px){
+  html body.mt-app-shell :is(body,main,.page,.page-head,.htop,.pg-head,.hero > div,.hero) > h1,
+  html body.mt-app-shell > h1{ font-size:22px !important; }
+}
+
+/* ── 카드 ── */
+html body.mt-app-shell :is(.card,.group,.panel,.twrap,.summary,.summary-card,.sheet,.advice,.score-panel,.comment-card,.del-box,.export-box,.addbox,.actform,.mbox,.stock-modal-box,.savebar,.fs-kpi,.fs-panel){
+  background:var(--card) !important; border:0 !important; border-radius:var(--r-card) !important; box-shadow:none !important;
+}
+html body.mt-app-shell :is(.card,.group,.panel,.summary-card,.sheet,.advice,.del-box,.export-box,.addbox,.actform){ margin-bottom:12px; }
+html body.mt-app-shell .card{ padding:20px !important; }
+@media (max-width:640px){ html body.mt-app-shell .card{ padding:18px 16px !important; } }
+html body.mt-app-shell .card > h2,
+html body.mt-app-shell :is(.panel,.sheet,.advice,.group) h2{
+  font-size:17px !important; font-weight:800 !important; letter-spacing:-.02em; color:var(--ink) !important; margin:0 0 12px !important;
+}
+html body.mt-app-shell .card h2 :is(.r,small,span){ font-weight:500; color:var(--mute2); font-size:13px; }
+html body.mt-app-shell .card h3{ font-size:15.5px; font-weight:800; color:var(--ink); }
+
+/* 숫자 상자(요약 칸) — 흰 카드 위면 연회색, 바탕 위면 흰색 */
+html body.mt-app-shell :is(.kpi,.stat,.bstat){
+  background:var(--card) !important; border:0 !important; border-radius:18px !important; box-shadow:none !important;
+}
+html body.mt-app-shell .card :is(.kpi,.stat,.bstat){ background:var(--soft) !important; }
+html body.mt-app-shell :is(.kpi,.stat) b{ color:var(--ink); font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+html body.mt-app-shell :is(.kpi,.stat) :is(span,small){ color:var(--mute); }
+
+/* ── 버튼 ── */
+html body.mt-app-shell :is(button,a,.filebtn,label.filebtn){ -webkit-tap-highlight-color:transparent; }
+html body.mt-app-shell :is(button.primary,a.primary,.filebtn,button.save,.btn-primary,.export-btn,.b-check,button.print,.bar a.g),
+html body.mt-app-shell button#saveBtn{
+  background:var(--pk) !important; border:0 !important; color:#fff !important; border-radius:var(--r-btn) !important;
+  font-weight:700 !important; box-shadow:none !important; min-height:52px; font-size:16px; text-decoration:none !important;
+}
+html body.mt-app-shell :is(button.primary,a.primary,.filebtn,button.save,.btn-primary,.export-btn,.b-check,button.print):hover{ background:var(--pk-dark) !important; }
+html body.mt-app-shell :is(button.primary,a.primary,.filebtn,button.save,.btn-primary,.export-btn):active{ transform:scale(.985); }
+html body.mt-app-shell :is(button.primary,.filebtn,button.save,.btn-primary):disabled{ background:#F8C7CF !important; color:#fff !important; }
+/* 보조 버튼: 연회색 바탕 */
+html body.mt-app-shell :is(.btn,.btn-secondary,.ghost-btn,button.ghost,button.gray,.bar a:not(.g),.b-out,.b-adj,.cancel-btn,.bundle-reset,.log-clear,.month-nav button,.btn-blue){
+  background:var(--line2) !important; border:0 !important; color:var(--ink2) !important; border-radius:var(--r-btn) !important;
+  font-weight:700 !important; box-shadow:none !important;
+}
+html body.mt-app-shell :is(.btn,.btn-secondary,.ghost-btn,button.ghost,button.gray,.bar a:not(.g),.b-out,.b-adj,.cancel-btn,.btn-blue):hover{ background:var(--line) !important; }
+html body.mt-app-shell button.primary.recalc,html body.mt-app-shell button.recalc{ background:var(--red-soft) !important; color:var(--red) !important; border:0 !important; }
+
+/* ── 입력칸 ── */
+html body.mt-app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea){
+  border:1px solid var(--line) !important; border-radius:var(--r-input) !important; background:#fff; color:var(--ink);
+  box-shadow:none !important; font-size:16px;
+}
+html body.mt-app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea):focus{
+  border-color:var(--pk) !important; box-shadow:0 0 0 3px rgba(229,83,107,.14) !important; outline:none;
+}
+html body.mt-app-shell ::placeholder{ color:var(--mute3); }
+html body.mt-app-shell input:is([type=checkbox],[type=radio]){ accent-color:var(--pk); }
+html body.mt-app-shell label{ color:var(--ink3); }
+
+/* ── 표 ── */
+html body.mt-app-shell table:not(.cal){ border-collapse:collapse; background:transparent !important; }
+html body.mt-app-shell table:not(.cal) th{
+  background:transparent !important; color:var(--mute) !important; font-size:13px !important; font-weight:600 !important;
+  border:0 !important; border-bottom:1px solid var(--line) !important; height:auto !important; padding:10px 8px !important;
+}
+html body.mt-app-shell table:not(.cal) td{
+  border:0 !important; border-bottom:1px solid var(--line2) !important; color:var(--ink); padding:12px 8px !important;
+  font-variant-numeric:tabular-nums;
+}
+html body.mt-app-shell table:not(.cal) tbody tr:last-child td{ border-bottom:0 !important; }
+html body.mt-app-shell tbody tr:hover{ background:var(--soft) !important; }
+html body.mt-app-shell .twrap{ padding:4px 8px; overflow-x:auto; }
+
+/* 휴대폰 카드형 목록(매출 내역 등)은 칸 여백을 화면 설정 그대로 */
+@media (max-width:640px){
+  html body.mt-app-shell table.lst td{ padding:0 !important; border:0 !important; }
+  html body.mt-app-shell table.lst tr{ border-bottom:1px solid var(--line2) !important; }
+}
+
+/* ── 달력(매출현황) ── */
+html body.mt-app-shell table.cal{ border-collapse:separate !important; border-spacing:3px; }
+html body.mt-app-shell table.cal :is(th,td){ border:0 !important; border-radius:10px; }
+html body.mt-app-shell table.cal thead th{ background:transparent !important; color:var(--mute) !important; font-weight:600 !important; }
+html body.mt-app-shell table.cal thead th.sun{ color:var(--red) !important; } html body.mt-app-shell table.cal thead th.sat{ color:var(--blue) !important; }
+html body.mt-app-shell table.cal td.empty{ background:transparent !important; }
+html body.mt-app-shell table.cal td.daycell:hover{ background:var(--soft) !important; }
+html body.mt-app-shell table.cal td.today{ background:var(--pk-soft) !important; }
+html body.mt-app-shell table.cal td .da{ color:var(--pk-dark) !important; }
+html body.mt-app-shell table.cal .sumcol{ background:var(--soft) !important; }
+html body.mt-app-shell table.cal tfoot td{ background:var(--line2) !important; color:var(--ink) !important; }
+
+/* 화면별 큰 머리 카드 */
+html body:is(.mt-page-sanitation,.mt-page-sanitation-list,.mt-page-delivery-sales) .hero{
+  background:var(--card) !important; border:0 !important; border-radius:var(--r-card) !important; box-shadow:none !important;
+}
+html body.mt-page-sanitation a.btn-primary[href^='sanitation-list']{ background:var(--line2) !important; color:var(--ink2) !important; min-height:44px; font-size:15px; }
+
+/* ── 배지·칩 ── */
+html body.mt-app-shell :is(.badge,.pill,.tag,.chip){ border-radius:999px; }
+html body.mt-app-shell :is(.page-tab,.stock-mode-tabs label){
+  border-radius:12px !important; border:0 !important; box-shadow:none !important;
+}
+
+/* ── 링크·작은 글씨 ── */
+html body.mt-app-shell :is(.muted,small){ color:var(--mute); }
+html body.mt-app-shell a:not([class]){ color:var(--pk-dark); }
+
+/* ── 알림 목록 카드: 왼쪽 색 줄 대신 배지로 구분 ── */
+html body.mt-page-alerts .card{ border-left:0 !important; }
+
+/* ── 아래에서 뜨는 안내(토스트) ── */
+html body.mt-app-shell .toast{
+  background:rgba(25,31,40,.94) !important; color:#fff !important; border-radius:16px !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18) !important; font-weight:700 !important; bottom:calc(84px + env(safe-area-inset-bottom)) !important;
+}
+html body.mt-app-shell .toast.warn{ background:#B45309 !important; }
+
+/* ── 머리줄 ── */
+.mt-header{ background:rgba(255,255,255,.96) !important; -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px); border-bottom:0 !important; box-shadow:0 1px 0 rgba(0,0,0,.04); }
+@media (min-width:900px){
+  body.mt-app-shell:not(.mt-dashboard-page) .mt-header{ padding:0 max(24px,calc((100vw - 880px)/2)) !important; }
+}
+.mt-back{ display:none; align-items:center; gap:2px; height:44px; padding:0 8px 0 0; margin-left:-6px; border:0; background:transparent; color:var(--ink); font:inherit; font-size:17px; font-weight:700; cursor:pointer; min-width:0; }
+.mt-back svg{ flex:none; }
+.mt-back__t{ display:none; }
+@media (max-width:900px){
+  body.mt-subpage .mt-back{ display:flex; }
+  body.mt-subpage .mt-header__brand,body.mt-subpage .mt-header__company{ display:none !important; }
+}
+
+/* 체험 모드 안내 줄: 눈에 덜 띄게 */
+.mt-guest-banner{ background:var(--pk-soft) !important; border-bottom:0 !important; color:var(--pk-dark) !important; font-weight:600 !important; }
+html body .mt-guest-banner a{ background:var(--pk) !important; color:#fff !important; }
+
+/* 메뉴(더보기) */
+.mt-drawer{ border-radius:24px 0 0 24px; }
+.mt-drawer__item{ gap:12px; font-weight:600 !important; color:var(--ink) !important; }
+.mt-drawer__item .mt-ic{ flex:none; color:var(--ink3); }
+.mt-drawer__item.is-current{ background:var(--pk-soft) !important; color:var(--pk-dark) !important; }
+.mt-drawer__item.is-current .mt-ic{ color:var(--pk); }
+.mt-drawer__group-title{ color:var(--mute2) !important; font-weight:600 !important; }
+
+@media print{
+  html,html body{ background:#fff !important; }
+}

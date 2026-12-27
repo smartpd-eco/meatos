@@ -8,50 +8,51 @@
 <title>품목 한 번에 등록 · 정육비서</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,sans-serif; background:#f3f4f6; color:#111827; padding:14px; }
+  body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif; background:#F2F4F6; color:#191F28; padding:14px; }
   main { max-width:980px; margin:0 auto; }
   h1 { font-size:21px; margin:2px 0 4px; }
-  .sub { color:#50555d; font-size:14px; line-height:1.6; margin:0 0 14px; }
-  .card { background:#fff; border:1px solid #e4e7eb; border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 4px 18px rgba(16,24,40,.06); }
+  .sub { color:#4E5968; font-size:14px; line-height:1.6; margin:0 0 14px; }
+  .card { background:#fff; border:1px solid #E5E8EB; border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 4px 18px rgba(16,24,40,.06); }
   .card h2 { font-size:17px; margin:0 0 8px; }
-  .muted { color:#6b7280; font-size:13px; line-height:1.6; }
+  .muted { color:#6B7684; font-size:13px; line-height:1.6; }
   .status { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .chip { display:inline-block; padding:4px 10px; border-radius:999px; background:#fef3c7; color:#92400e; font-size:12px; font-weight:800; }
   .chip.ok { background:#dcfce7; color:#166534; }
   .ways { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .way { border:2px solid #e5e7eb; border-radius:12px; padding:14px; cursor:pointer; background:#fff; text-align:left; font:inherit; color:inherit; }
-  .way b { display:block; font-size:16px; margin-bottom:4px; } .way span { font-size:13px; color:#6b7280; line-height:1.5; display:block; }
-  .way.on { border-color:#c51624; background:#fff8f8; }
-  .way .tag { display:inline-block; margin-top:6px; font-size:11px; font-weight:800; color:#c51624; }
-  textarea { width:100%; min-height:150px; padding:10px; border:1px solid #d1d5db; border-radius:10px; font-size:14px; font-family:ui-monospace,monospace; }
-  label.f { display:block; font-size:13px; font-weight:700; color:#50555d; }
-  select, input.in { padding:9px 10px; border:1px solid #d1d5db; border-radius:8px; font-size:15px; margin-top:4px; }
+  .way { border:2px solid #E5E8EB; border-radius:12px; padding:14px; cursor:pointer; background:#fff; text-align:left; font:inherit; color:inherit; }
+  .way b { display:block; font-size:16px; margin-bottom:4px; } .way span { font-size:13px; color:#6B7684; line-height:1.5; display:block; }
+  .way.on { border-color:#E5536B; background:#fff8f8; }
+  .way .tag { display:inline-block; margin-top:6px; font-size:11px; font-weight:800; color:#E5536B; }
+  textarea { width:100%; min-height:150px; padding:10px; border:1px solid #D1D6DB; border-radius:10px; font-size:14px; font-family:ui-monospace,monospace; }
+  label.f { display:block; font-size:13px; font-weight:700; color:#4E5968; }
+  select, input.in { padding:9px 10px; border:1px solid #D1D6DB; border-radius:8px; font-size:15px; margin-top:4px; }
   .opts { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; align-items:flex-end; }
-  .mbtn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:8px 16px; border-radius:10px; border:1px solid #c51624; background:#c51624; color:#fff; font-weight:800; font-size:15px; cursor:pointer; text-decoration:none; }
-  .mbtn.ghost { background:#fff; color:#c51624; }
+  .mbtn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:8px 16px; border-radius:10px; border:1px solid #E5536B; background:#E5536B; color:#fff; font-weight:800; font-size:15px; cursor:pointer; text-decoration:none; }
+  .mbtn.ghost { background:#fff; color:#E5536B; }
   .mbtn:disabled { opacity:.45; cursor:not-allowed; }
-  .rule { background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.7; margin-top:10px; }
-  .rule input { width:64px; padding:6px; font-size:14px; border:1px solid #d1d5db; border-radius:6px; }
+  .rule { background:#F9FAFB; border:1px dashed #D1D6DB; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.7; margin-top:10px; }
+  .rule input { width:64px; padding:6px; font-size:14px; border:1px solid #D1D6DB; border-radius:6px; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { border-bottom:1px solid #eef2f7; padding:8px 6px; text-align:left; vertical-align:middle; }
-  th { background:#f8fafc; color:#374151; font-size:13px; white-space:nowrap; }
-  td input.name { width:100%; min-width:140px; padding:8px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; }
-  td input.price { width:92px; padding:8px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; text-align:right; }
-  td .orig { display:block; color:#6b7280; font-size:12px; margin-top:3px; }
+  th, td { border-bottom:1px solid #F2F4F6; padding:8px 6px; text-align:left; vertical-align:middle; }
+  th { background:#F9FAFB; color:#333D4B; font-size:13px; white-space:nowrap; }
+  td input.name { width:100%; min-width:140px; padding:8px; border:1px solid #D1D6DB; border-radius:8px; font-size:14px; }
+  td input.price { width:92px; padding:8px; border:1px solid #D1D6DB; border-radius:8px; font-size:14px; text-align:right; }
+  td .orig { display:block; color:#6B7684; font-size:12px; margin-top:3px; }
   .st { font-size:12px; font-weight:800; white-space:nowrap; }
-  .st.hit { color:#166534; } .st.warn { color:#b45309; } .st.old { color:#6b7280; }
-  .savebar { position:sticky; bottom:0; background:#fff; border-top:1px solid #e5e7eb; padding:12px; margin:12px -16px -16px; border-radius:0 0 14px 14px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .st.hit { color:#166534; } .st.warn { color:#b45309; } .st.old { color:#6B7684; }
+  .savebar { position:sticky; bottom:0; background:#fff; border-top:1px solid #E5E8EB; padding:12px; margin:12px -16px -16px; border-radius:0 0 14px 14px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
   .msg { font-size:14px; font-weight:700; }
   .notice { background:#fff7ed; border:1px solid #fdba74; color:#9a3412; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; line-height:1.6; }
   .hide { display:none !important; }
   @media (max-width:720px){ .ways { grid-template-columns:1fr; } th.hm, td.hm { display:none; } }
 </style>
+<link rel="stylesheet" href="ui.css?v=20261227">
 </head>
 <body>
 <script src="header.js"></script>
 <script src="src/data/product-name-substitution.js?v=20260804-species-storage-1"></script>
 <main>
-  <h1>🏷️ 품목 한 번에 등록</h1>
+  <h1>품목 한 번에 등록</h1>
   <p class="sub">저울 버튼(품번)이 어떤 품목인지 <b>한 번만</b> 알려주세요. 그 버튼으로 판 매출이 품목별로 정리되고, 재고도 자동으로 빠집니다. <b>지난 "품목 미지정" 매출도 저장하는 순간 함께 정리</b>됩니다.</p>
   <div class="notice hide" id="demo-note">지금은 체험 모드라 예시 화면입니다. <a href="business-verify.html">사업장 연동</a> 후 저장할 수 있습니다.</div>
 
@@ -64,14 +65,14 @@
   <section class="card">
     <h2>방법 고르기</h2>
     <div class="ways">
-      <button class="way on" type="button" data-way="photo"><b>📷 라벨 사진</b><span>저울에서 자주 파는 품목 라벨을 뽑아 여러 장을 한 번에 찍으세요. AI가 품명·단가를 읽습니다.</span><span class="tag">가장 쉬움</span></button>
-      <button class="way" type="button" data-way="paste"><b>📋 품목표 붙여넣기</b><span>저울 프로그램이나 POS에서 품목 목록을 엑셀로 내보낸 뒤, 품번·품명·단가 칸을 복사해 붙여넣으세요.</span><span class="tag">한 번에 전부</span></button>
-      <button class="way" type="button" data-way="one"><b>🧾 하나씩</b><span>판매 스캔 화면에서 라벨을 찍고 그 자리에서 품목을 지정합니다.</span></button>
+      <button class="way on" type="button" data-way="photo"><b>라벨 사진</b><span>저울에서 자주 파는 품목 라벨을 뽑아 여러 장을 한 번에 찍으세요. AI가 품명·단가를 읽습니다.</span><span class="tag">가장 쉬움</span></button>
+      <button class="way" type="button" data-way="paste"><b>품목표 붙여넣기</b><span>저울 프로그램이나 POS에서 품목 목록을 엑셀로 내보낸 뒤, 품번·품명·단가 칸을 복사해 붙여넣으세요.</span><span class="tag">한 번에 전부</span></button>
+      <button class="way" type="button" data-way="one"><b>하나씩</b><span>판매 스캔 화면에서 라벨을 찍고 그 자리에서 품목을 지정합니다.</span></button>
     </div>
   </section>
 
   <section class="card" id="way-photo">
-    <h2>📷 라벨 사진으로 등록</h2>
+    <h2>라벨 사진으로 등록</h2>
     <p class="muted" style="margin:0 0 10px">라벨의 <b>바코드 숫자·품명·단가·금액</b>이 보이게 찍어 주세요. 한 장에 라벨 여러 개를 나란히 놓고 찍어도 됩니다. 사진은 품목을 읽는 데만 쓰고 저장하지 않습니다.</p>
     <input type="file" id="photo-input" accept="image/*" multiple class="hide" />
     <button class="mbtn" type="button" id="photo-btn">사진 찍기 / 고르기</button>
@@ -79,7 +80,7 @@
   </section>
 
   <section class="card hide" id="way-paste">
-    <h2>📋 저울 품목표 붙여넣기</h2>
+    <h2>저울 품목표 붙여넣기</h2>
     <p class="muted" style="margin:0 0 8px">엑셀에서 <b>품번 · 품명 · 단가</b> 칸을 그대로 복사(Ctrl+C)해서 아래에 붙여넣기(Ctrl+V) 하세요. 제목 줄이 있어도 됩니다. CSV 파일을 골라도 됩니다.</p>
     <textarea id="paste" placeholder="품번	품명	단가&#10;1	한돈 삼겹살	2780&#10;2	한돈 목살	2600&#10;15	한우 1++ 등심	16800"></textarea>
     <div class="opts">
@@ -95,7 +96,7 @@
   </section>
 
   <section class="card hide" id="way-one">
-    <h2>🧾 하나씩 지정</h2>
+    <h2>하나씩 지정</h2>
     <p class="muted" style="margin:0 0 10px">판매 스캔에서 라벨을 찍으면 금액은 바로 매출로 잡히고, 목록의 <b>지정</b> 버튼으로 품목을 정할 수 있습니다. 오늘의 돈 화면의 "품목 미지정 매출"에서도 지정할 수 있습니다.</p>
     <a class="mbtn ghost" href="sell.html">판매 스캔 열기</a>
     <a class="mbtn ghost" href="brief.html" style="margin-left:6px">오늘의 돈 열기</a>
@@ -350,7 +351,7 @@ $("photo-input").addEventListener("change", async (e) => {
   if(!files.length) return;
   const msg = $("photo-msg"); let found = 0, failed = 0;
   for(let i = 0; i < files.length; i++){
-    msg.style.color = "#6b7280"; msg.textContent = "읽는 중… (" + (i+1) + "/" + files.length + ")";
+    msg.style.color = "#6B7684"; msg.textContent = "읽는 중… (" + (i+1) + "/" + files.length + ")";
     try{
       const dataUrl = await resizeImage(files[i]);
       const r = await fetch(LABEL_FN, { method:"POST", headers:{ ...H, "Content-Type":"application/json" }, body:JSON.stringify({ tenantId:TENANT, imageDataUrl:dataUrl }) });
@@ -364,13 +365,13 @@ $("photo-input").addEventListener("change", async (e) => {
       failed += (body.labels || []).filter(l => !l.itemKey).length;
       found += fresh.length;
       mergeRows(fresh, "photo");
-    }catch(err){ failed++; msg.style.color = "#b91c1c"; msg.textContent = photoError(err.message); }
+    }catch(err){ failed++; msg.style.color = "#F04452"; msg.textContent = photoError(err.message); }
   }
   if(found){
     const weightVotes = ROWS.filter(r => r.embeds === "WEIGHT").length, priceVotes = ROWS.filter(r => r.embeds === "PRICE").length;
     if(weightVotes > priceVotes) $("weigh-type").value = "WEIGHT_EMBED";
     msg.style.color = "#166534"; msg.textContent = "✓ 라벨 " + found + "개를 읽었습니다" + (failed ? " · 바코드를 못 읽은 라벨 " + failed + "개(다시 찍어 주세요)" : "");
-  } else if(failed && !/필요|않았|큽니다/.test(msg.textContent)){ msg.style.color = "#b91c1c"; msg.textContent = "바코드 숫자를 읽지 못했습니다. 숫자가 잘 보이게 가까이 찍어 주세요."; }
+  } else if(failed && !/필요|않았|큽니다/.test(msg.textContent)){ msg.style.color = "#F04452"; msg.textContent = "바코드 숫자를 읽지 못했습니다. 숫자가 잘 보이게 가까이 찍어 주세요."; }
 });
 
 // ── 미리보기 ───────────────────────────────────────────────────────
@@ -438,7 +439,7 @@ $("save-btn").addEventListener("click", async () => {
   const dupNames = sel.filter(r => PRODUCTS.length && !PRODUCTS.includes(r.name)).map(r => r.name);
   if(dupNames.length && !confirm("재고에 없는 새 이름 " + dupNames.length + "개가 있습니다 (" + dupNames.slice(0,3).join(", ") + (dupNames.length > 3 ? " 등" : "") + ").\n그대로 저장할까요?")) return;
   const btn = $("save-btn"), msg = $("save-msg");
-  btn.disabled = true; msg.style.color = "#6b7280"; msg.textContent = "저장 중…";
+  btn.disabled = true; msg.style.color = "#6B7684"; msg.textContent = "저장 중…";
   const payload = sel.map(r => ({ tenant_id:TENANT, company_id:COMPANY, store_id:STORE, barcode_key:r.key, raw_product_name:r.name, unit:"kg",
     default_price: r.pricePerKg ? Math.round(r.pricePerKg) : null, weigh_type:weighType }));
   const before = sel.reduce((s, r) => s + ((UNMAPPED[r.key]||{}).count||0), 0);
@@ -456,7 +457,7 @@ $("save-btn").addEventListener("click", async () => {
     await loadState();
     renderPreview();
     $("preview").classList.remove("hide");
-  }catch(e){ msg.style.color = "#b91c1c"; msg.textContent = "저장 실패: " + e.message; }
+  }catch(e){ msg.style.color = "#F04452"; msg.textContent = "저장 실패: " + e.message; }
   finally{ updateSaveBar(); }
 });
 

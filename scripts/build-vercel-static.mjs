@@ -42,6 +42,8 @@ const assets = [
   "header.js", "styles.css", "runtime-config.js", "sw.js", "manifest.webmanifest",
   "fresh-stock.css", "fresh-stock-page.js", "fresh-stock-settings.js",
   "legal.css", "legal-info.js",
+  // 공통 디자인 (2026-12 토스톤 통일)
+  "ui.css",
 ];
 // 디렉터리 (페이지들이 참조하는 스크립트/아이콘 + POS 설치본)
 const dirs = ["src", "services/product", "icons", "downloads"];
